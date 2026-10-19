@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/blueflag-design-system-407df984-1993-4cda-8ec7-2c53c2a7ed70/colors_and_type.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&amp;display=swap">
+<script src="./image-slot.js"></script>
+<style>
+:root{--font-sans:'Albert Sans',system-ui,sans-serif;--font-serif:'Albert Sans',system-ui,sans-serif;--font-display:'Albert Sans',system-ui,sans-serif;--bg-ink:#333333}
+html{scroll-behavior:smooth}
+#main .bf-eyebrow{color:var(--mn-accent,#EC2F3C);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+#main .bf-eyebrow::before{content:"/ "}
+#main section[style*="--bg-ink"] .bf-eyebrow::before,#a-marca .bf-eyebrow::before{color:#EC2F3C}
+#one-page .bf-eyebrow::before{content:none}
+.bf-root .bf-h1,.bf-root .bf-h2,.bf-root .bf-h3,.bf-root .bf-h4{text-transform:none;font-weight:400;letter-spacing:0;line-height:1.1}
+.bf-root .bf-lede{font-weight:400;line-height:1.5}
+.bf-root .bf-body{font-weight:400}
+.bf-root,.bf-root *{font-family:'Albert Sans',system-ui,sans-serif}
+.bf-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace !important}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.g5>*{min-width:0}
+body{margin:0;background:var(--bf-off-white)}
+*{box-sizing:border-box}
+a{color:var(--mn-accent,var(--bf-blue));text-decoration:none}
+a:hover{opacity:.7}
+#burger{display:none}
+.pad{padding-left:clamp(64px,11vw,200px) !important;padding-right:clamp(64px,11vw,200px) !important}
+#main>section{max-width:1560px;margin:0 auto}
+#main>section#one-page{max-width:none}
+#one-page.pad{padding-left:0 !important;padding-right:0 !important}
+#main>section#iv-mockups{max-width:none}
+#iv-mockups.pad{padding-left:0 !important;padding-right:0 !important}
+#op-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(160px,auto);gap:16px;padding:0 0 96px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px}
+#op-grid>*,.g2>*,.g3>*,.g4>*{min-width:0}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";margin-left:auto;flex:none;width:56px;height:56px;background:linear-gradient(var(--bf-grey-400),var(--bf-grey-400)) center/100% 2px no-repeat,linear-gradient(var(--bf-grey-400),var(--bf-grey-400)) center/2px 100% no-repeat}
+details[open] summary::after{background:linear-gradient(var(--bf-grey-400),var(--bf-grey-400)) center/100% 2px no-repeat}
+summary:hover::after{background-image:linear-gradient(var(--mn-accent,var(--bf-blue)),var(--mn-accent,var(--bf-blue))),linear-gradient(var(--mn-accent,var(--bf-blue)),var(--mn-accent,var(--bf-blue)))}
+details[open] summary:hover::after{background-image:linear-gradient(var(--mn-accent,var(--bf-blue)),var(--mn-accent,var(--bf-blue)))}
+@media(max-width:1180px){#op-grid,.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){
+  #aside{position:fixed;z-index:50;left:0;top:0;height:100vh;transform:translateX(-100%);transition:transform 240ms cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow-lg)}
+  #aside[data-open="true"]{transform:translateX(0)}
+  #burger{display:flex}
+  #a-marca{padding-top:88px !important}
+  .pad{padding-left:24px !important;padding-right:24px !important}
+}
+@media(max-width:720px){#op-grid,.g2,.g3,.g4,.g5{grid-template-columns:1fr}}
+@media(max-width:720px){
+  [data-m="1"]{grid-template-columns:minmax(0,1fr) !important;gap:16px 0 !important}
+  [data-m="2"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  [data-m="stack"]{flex-direction:column !important}
+  [data-m="stack"]>*{width:100%;flex:none !important}
+  [data-m="pal"]{grid-template-columns:minmax(0,1fr) 48px !important;gap:8px 16px !important}
+  [data-m="pal"]>*:nth-child(3){grid-column:1/-1}
+  [style*="span 2"]{grid-column:auto !important}
+  #main>section.pad{padding-top:64px !important;padding-bottom:96px !important}
+  #main>section.pad:not(#a-marca){gap:48px !important}
+  #main>section.pad>.bf-eyebrow:first-child{margin-bottom:-32px !important}
+  :root{--text-3xl:44px;--text-2xl:34px;--text-xl:24px}
+}
+@media print{#aside,#burger{display:none}}
+</style>
+</helmet>
+
+<div class="bf-root" style="display:flex;align-items:flex-start;min-height:100vh">
+
+  <button id="burger" type="button" onClick="{{ toggleNav }}" style="position:fixed;z-index:60;top:12px;left:12px;width:40px;height:40px;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--bf-black);border:none;cursor:pointer">
+    <span style="width:16px;height:1px;background:#fff"></span>
+    <span style="width:16px;height:1px;background:#fff"></span>
+    <span style="width:16px;height:1px;background:#fff"></span>
+  </button>
+
+  <aside id="aside" data-open="{{ navOpen }}" style="width:252px;flex:0 0 252px;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--bf-paper);border-right:1px solid var(--border-1);padding:32px 0;display:flex;flex-direction:column;gap:24px">
+    <div style="padding:0 24px;display:flex;flex-direction:column;gap:4px">
+      <img src="assets/printer/inst-pref-pos.png" alt="Grupo Printer" style="display:block;width:150px;height:auto;margin-bottom:8px">
+      <div class="bf-small" style="color:var(--fg-3);font-size:12px">Manual de Marca</div>
+    </div>
+    <nav style="display:flex;flex-direction:column;padding:0 14px">
+      <sc-for list="{{ nav }}" as="item" hint-placeholder-count="10">
+        <div style="{{ item.rowStyle }}">
+          <a href="{{ item.href }}" onClick="{{ item.go }}" style="{{ item.style }}">{{ item.title }}</a>
+          <button type="button" onClick="{{ item.toggle }}" style="{{ item.caretStyle }}" aria-label="Abrir grupo">
+            <span style="{{ item.caretGlyph }}"></span>
+          </button>
+        </div>
+      </sc-for>
+    </nav>
+    <div style="margin-top:auto;padding:20px 24px 0;border-top:1px solid var(--border-1);display:flex;flex-direction:column;gap:10px">
+      <a href="https://blueflag.company/" target="_blank" rel="noopener" style="display:inline-flex"><img src="assets/bf-wordmark.png" alt="BLUEFLAG" style="width:80px;height:auto"></a>
+      <div class="bf-small" style="color:var(--fg-3);font-size:11px">Última revisão em Outubro 2026.</div>
+    </div>
+  </aside>
+
+  <main id="main" ref="{{ mainRef }}" style="flex:1;min-width:0">
+
+    <!-- ============================================================
+         CAPA / A MARCA — abertura do manual em uma tela.
+         Faixa de capa no topo, conceito da marca na base.
+    ============================================================= -->
+    <section id="a-marca" data-nav-title="A Marca" class="pad" style="position:relative;overflow:hidden;background:#E9E9E9;color:#333333;padding:80px 64px;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;gap:80px">
+      <div style="position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:56px;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;gap:28px;max-width:min(560px,60%)">
+          <div class="bf-eyebrow" style="color:rgba(51,51,51,.7)">Manual de Marca</div>
+          <h1 style="margin:0"></h1>
+        </div>
+        <div style="display:flex;gap:40px">
+          <div style="display:flex;flex-direction:column;gap:4px"><div class="bf-eyebrow" style="color:rgba(51,51,51,.55);font-size:11px">Versão</div><div class="bf-small" style="color:#333333">V1 - 2026</div></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><div class="bf-eyebrow" style="color:rgba(51,51,51,.55);font-size:11px">Por</div><a href="https://blueflag.company/" target="_blank" rel="noopener" class="bf-small" style="color:#333333;text-decoration:none" style-hover="opacity:.7">BLUEFLAG</a></div>
+        </div>
+      </div>
+      <img src="assets/printer/inst-comu-pos.png" alt="Grupo Printer" style="display:block;width:min(560px,100%);height:auto"><div style="position:relative;max-width:min(700px,72%)">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          
+          
+        </div>
+      </div>
+    </section>
+    <!-- ===================== FIM: CAPA / A MARCA ===================== -->
+
+    <!-- ============================================================
+         ONE PAGE — porta de entrada do manual.
+         Cada célula do grid liga para a seção completa.
+    ============================================================= -->
+    <section id="one-page" data-nav-title="One Page" class="pad" style="display:flex;flex-direction:column;background:var(--bf-paper)">
+      <div id="op-grid">
+        <a href="#downloads" style="background:var(--bf-paper);padding:20px;display:flex;flex-direction:column;gap:8px;color:inherit;border-radius:5px;overflow:hidden" style-hover="border-color:var(--mn-accent);background:#FDF1F2">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div class="bf-eyebrow" style="color:#333333">Downloads</div><span aria-hidden="true" style="font-size:24px;line-height:1;font-weight:300;color:#333333">+</span></div>
+          <div data-dark="" style="aspect-ratio:16/9;flex:none;min-height:0;background:#3C1824;border-radius:5px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(16px,3vw,36px)"><div data-m="1" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(16px,3vw,40px)"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.22)"><span style="font-family:var(--font-sans);font-size:clamp(13px,1.2vw,16px);font-weight:300;color:#FFFFFF">Logos</span><span aria-hidden="true" style="font-size:14px;color:#FFFFFF">↓</span></div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.22)"><span style="font-family:var(--font-sans);font-size:clamp(13px,1.2vw,16px);font-weight:300;color:#FFFFFF">Fontes</span><span aria-hidden="true" style="font-size:14px;color:#FFFFFF">↓</span></div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.22)"><span style="font-family:var(--font-sans);font-size:clamp(13px,1.2vw,16px);font-weight:300;color:#FFFFFF">Ícones</span><span aria-hidden="true" style="font-size:14px;color:#FFFFFF">↓</span></div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.22)"><span style="font-family:var(--font-sans);font-size:clamp(13px,1.2vw,16px);font-weight:300;color:#FFFFFF">Grafismos</span><span aria-hidden="true" style="font-size:14px;color:#FFFFFF">↓</span></div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.22)"><span style="font-family:var(--font-sans);font-size:clamp(13px,1.2vw,16px);font-weight:300;color:#FFFFFF">Mockups</span><span aria-hidden="true" style="font-size:14px;color:#FFFFFF">↓</span></div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.22)"><span style="font-family:var(--font-sans);font-size:clamp(13px,1.2vw,16px);font-weight:300;color:#FFFFFF">Templates</span><span aria-hidden="true" style="font-size:14px;color:#FFFFFF">↓</span></div></div></div>
+        </a>
+        <a href="#marca-institucional" style="background:var(--bf-paper);padding:20px;display:flex;flex-direction:column;gap:8px;color:inherit;border-radius:5px;overflow:hidden" style-hover="border-color:var(--mn-accent);background:#FDF1F2">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div class="bf-eyebrow" style="color:#333333">Marca Institucional</div><span aria-hidden="true" style="font-size:24px;line-height:1;font-weight:300;color:#333333">+</span></div>
+          <div style="aspect-ratio:16/9;flex:none;min-height:0;background:#E9E9E9;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%"><img src="assets/printer/inst-comu-pos.png" alt="Grupo Printer" style="display:block;max-width:100%;height:auto"></div>
+        </a>
+        <a href="#marca-30-anos" style="background:var(--bf-paper);padding:20px;display:flex;flex-direction:column;gap:8px;color:inherit;border-radius:5px;overflow:hidden" style-hover="border-color:var(--mn-accent);background:#FDF1F2">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div class="bf-eyebrow" style="color:#333333">Marca 30 Anos</div><span aria-hidden="true" style="font-size:24px;line-height:1;font-weight:300;color:#333333">+</span></div>
+          <div style="aspect-ratio:16/9;flex:none;min-height:0;background:#3C1824;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%"><img src="assets/printer/30-selo-vermelho.png" alt="30 anos" style="display:block;height:38%;width:auto;max-width:100%"></div>
+        </a>
+        <a href="#iv-paleta" style="background:var(--bf-paper);padding:20px;display:flex;flex-direction:column;gap:8px;color:inherit;border-radius:5px;overflow:hidden" style-hover="border-color:var(--mn-accent);background:#FDF1F2">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div class="bf-eyebrow" style="color:#333333">Paletas de cores</div><span aria-hidden="true" style="font-size:24px;line-height:1;font-weight:300;color:#333333">+</span></div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;gap:2px;aspect-ratio:16/9;border-radius:5px;overflow:hidden">
+              <div style="flex:1;background:#333333"></div>
+              <div style="flex:1;background:#EC2F3C"></div>
+              <div style="flex:1;background:#E9E9E9"></div>
+              <div style="flex:1;background:#3C1824"></div>
+            </div>
+          </div>
+        </a>
+        <a href="#iv-tipografia" style="background:var(--bf-paper);padding:20px;display:flex;flex-direction:column;gap:8px;color:inherit;border-radius:5px;overflow:hidden" style-hover="border-color:var(--mn-accent);background:#FDF1F2">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div class="bf-eyebrow" style="color:#333333">Tipografia</div><span aria-hidden="true" style="font-size:24px;line-height:1;font-weight:300;color:#333333">+</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:8px;justify-content:center;min-width:0">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <span class="bf-small" style="color:var(--fg-3);font-size:11px">Albert Sans</span>
+              <span style="font-family:var(--font-sans);font-size:clamp(56px,7vw,112px);letter-spacing:0;line-height:.95">Aa123</span>
+            </div>
+          </div>
+        </a>
+        <a href="#iv-fotografia" style="background:var(--bf-paper);padding:20px;display:flex;flex-direction:column;gap:8px;color:inherit;border-radius:5px;overflow:hidden" style-hover="border-color:var(--mn-accent);background:#FDF1F2">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div class="bf-eyebrow" style="color:#333333">Estilo de imagem</div><span aria-hidden="true" style="font-size:24px;line-height:1;font-weight:300;color:#333333">+</span></div>
+          <div style="aspect-ratio:16/9;flex:none;min-height:0;border-radius:5px;overflow:hidden"><img src="assets/printer/foto/foto-03.jpg" alt="" style="display:block;width:100%;height:100%;object-fit:cover"></div>
+        </a>
+        <a href="#iv-iconografia" style="background:var(--bf-paper);padding:20px;display:flex;flex-direction:column;gap:8px;color:inherit;border-radius:5px;overflow:hidden" style-hover="border-color:var(--mn-accent);background:#FDF1F2">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div class="bf-eyebrow" style="color:#333333">Iconografia</div><span aria-hidden="true" style="font-size:24px;line-height:1;font-weight:300;color:#333333">+</span></div>
+          <div style="aspect-ratio:16/9;flex:none;min-height:0;border-radius:5px;overflow:hidden;background:#F5F5F5;display:flex;align-items:center;justify-content:center;gap:6%"><img src="icones/grupo-printer-icone-comunicacao.svg" alt="Comunicação" style="display:block;width:24%;height:auto"><img src="icones/grupo-printer-icone-estrategia.svg" alt="Estratégia" style="display:block;width:24%;height:auto"><img src="icones/grupo-printer-icone-publico.svg" alt="Público" style="display:block;width:24%;height:auto"></div>
+        </a>
+        <a href="#iv-mockups" style="background:var(--bf-paper);padding:20px;display:flex;flex-direction:column;gap:8px;color:inherit;border-radius:5px;overflow:hidden" style-hover="border-color:var(--mn-accent);background:#FDF1F2">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div class="bf-eyebrow" style="color:#333333">Aplicações</div><span aria-hidden="true" style="font-size:24px;line-height:1;font-weight:300;color:#333333">+</span></div>
+          <div style="aspect-ratio:16/9;flex:none;min-height:0;border-radius:5px;overflow:hidden"><img src="assets/printer/mockup-garrafa.jpg" alt="Garrafa Grupo Printer 30 anos" style="display:block;width:100%;height:100%;object-fit:cover"></div>
+        </a>
+      </div></section>
+    <!-- ===================== FIM: CAPA + ONE PAGE ===================== -->
+
+    
+    
+    <!-- ============================================================
+         MARCA INSTITUCIONAL — divisor + subseções do logo Grupo Printer.
+    ============================================================= -->
+    <section id="marca-institucional" data-nav-title="Marca Institucional" class="pad" style="position:relative;overflow:hidden;background:var(--bg-ink);color:#fff;padding:176px 64px;display:flex;flex-direction:column;gap:40px">
+      <div class="bf-eyebrow" style="color:rgba(255,255,255,.6);position:relative">Grupo Printer</div>
+      <h2 class="bf-h1" style="margin:0;position:relative;font-size:var(--text-3xl);max-width:min(560px,58%)">Marca Institucional</h2>
+    </section>
+    <section id="inst-logo" data-nav-title="Logo Preferencial" data-nav-parent="marca-institucional" class="pad" style="background:var(--bf-paper);padding:96px 64px 176px;display:flex;flex-direction:column;gap:72px">
+      <div class="bf-eyebrow" style="color:var(--fg-3);margin-bottom:-52px">Marca Institucional <span style="color:var(--border-2)">/</span> Logo Preferencial</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;row-gap:15px;column-gap:56px;flex-wrap:wrap">
+        <h2 class="bf-h2" style="margin:0;font-size:var(--text-2xl)">Logo Preferencial</h2>
+        <p class="bf-lede" style="font-family:var(--font-sans);margin:0;max-width:46ch">A assinatura principal da marca, com o descritivo "comunicação". Toda variação parte desta construção.</p>
+      </div>
+      <div class="g3" style="gap:16px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="aspect-ratio:4/3;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;box-shadow:inset 0 0 0 1px var(--border-1);"><img src="assets/printer/inst-comu-pos.png" alt="Positivo — fundos claros" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div>
+          <div class="bf-small" style="color:var(--fg-3)">Positivo — fundos claros</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="aspect-ratio:4/3;background:#333333;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;"><img src="assets/printer/inst-comu-neg.png" alt="Negativo — fundos escuros" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div>
+          <div class="bf-small" style="color:var(--fg-3)">Negativo — fundos escuros</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="aspect-ratio:4/3;background:#3C1824;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;"><img src="assets/printer/inst-comu-neg.png" alt="Negativo sobre bordô" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div>
+          <div class="bf-small" style="color:var(--fg-3)">Negativo — fundo bordô</div>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;flex-direction:column;gap:10px"><div class="bf-eyebrow">Quando usar</div><p class="bf-body" style="margin:0;max-width:42ch">Preferencialmente, o logo deve ser utilizado em sua versão positiva. A utilização do logo em fundos escuros deve ser evitada sempre que possível.</p></div>
+      </div>
+      <div style="display:flex">
+        <a href="https://drive.google.com/open?id=1gUwboqKHKYft3vYuWh88SGmSlS7X4AhC&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border:1px solid var(--border-2);border-radius:5px;color:inherit;text-decoration:none" style-hover="background:var(--bf-off-white)">
+          <span class="bf-small" style="font-size:13px">Baixar logo institucional</span>
+          <span class="bf-small" style="color:var(--mn-accent,var(--bf-blue));font-size:13px">↓</span>
+        </a>
+      </div>
+    </section>
+    <section id="inst-mono" data-nav-title="Versões Monocromáticas" data-nav-parent="marca-institucional" class="pad" style="background:var(--bf-paper);padding:96px 64px 176px;display:flex;flex-direction:column;gap:72px">
+      <div class="bf-eyebrow" style="color:var(--fg-3);margin-bottom:-52px">Marca Institucional <span style="color:var(--border-2)">/</span> Versões Monocromáticas</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;row-gap:15px;column-gap:56px;flex-wrap:wrap">
+        <h2 class="bf-h2" style="margin:0;font-size:var(--text-2xl)">Versões Monocromáticas</h2>
+        <p class="bf-lede" style="font-family:var(--font-sans);margin:0;max-width:46ch">Para impressões em uma cor, gravações e fundos em que a versão preferencial não tem contraste.</p>
+      </div>
+      <div class="g4" style="gap:24px 16px"><div style="display:flex;flex-direction:column;gap:10px"><div style="height:150px;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;"><img src="assets/printer/inst-mono-vermelho.png" alt="Logo vermelho · fundo branco" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo vermelho · fundo branco</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="height:150px;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;"><img src="assets/printer/inst-mono-bordo.png" alt="Logo bordô · fundo branco" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo bordô · fundo branco</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="height:150px;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;"><img src="assets/printer/inst-mono-cinza-escuro.png" alt="Logo cinza escuro · fundo branco" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo cinza escuro · fundo branco</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="height:150px;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;"><img src="assets/printer/inst-mono-preto.png" alt="Logo preto · fundo branco" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo preto · fundo branco</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="height:150px;background:#EC2F3C;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;"><img src="assets/printer/inst-mono-branco.png" alt="Logo branco · fundo vermelho" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo branco · fundo vermelho</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="height:150px;background:#3C1824;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;"><img src="assets/printer/inst-mono-branco.png" alt="Logo branco · fundo bordô" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo branco · fundo bordô</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="height:150px;background:#333333;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;"><img src="assets/printer/inst-mono-branco.png" alt="Logo branco · fundo cinza escuro" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo branco · fundo cinza escuro</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="height:150px;background:#000000;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;"><img src="assets/printer/inst-mono-branco.png" alt="Logo branco · fundo preto" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo branco · fundo preto</div></div></div>
+      <div style="display:flex">
+        <a href="https://drive.google.com/open?id=1gUwboqKHKYft3vYuWh88SGmSlS7X4AhC&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border:1px solid var(--border-2);border-radius:5px;color:inherit;text-decoration:none" style-hover="background:var(--bf-off-white)">
+          <span class="bf-small" style="font-size:13px">Baixar versões monocromáticas</span>
+          <span class="bf-small" style="color:var(--mn-accent,var(--bf-blue));font-size:13px">↓</span>
+        </a>
+      </div>
+    </section>
+    <section id="inst-reducao" data-nav-title="Redução Máxima" data-nav-parent="marca-institucional" class="pad" style="background:var(--bf-paper);padding:96px 64px 176px;display:flex;flex-direction:column;gap:72px">
+      <div class="bf-eyebrow" style="color:var(--fg-3);margin-bottom:-52px">Marca Institucional <span style="color:var(--border-2)">/</span> Redução Máxima</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;row-gap:15px;column-gap:56px;flex-wrap:wrap">
+        <h2 class="bf-h2" style="margin:0;font-size:var(--text-2xl)">Redução Máxima</h2>
+        <p class="bf-lede" style="font-family:var(--font-sans);margin:0;max-width:46ch">Abaixo destas larguras mínimas o logo perde legibilidade. As medidas se referem à largura total da imagem.</p>
+      </div>
+      <div class="g2" style="gap:40px">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="aspect-ratio:16/9;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 14%"><img src="assets/printer/inst-pref-pos.png" alt="Logo sem descritivo" data-zoom="" style="display:block;width:100px;max-width:100%;height:auto;cursor:zoom-in"></div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="bf-h4" style="font-size:var(--text-md)">Logo sem descritivo</div>
+            <div style="display:flex;gap:24px">
+              <div style="display:flex;flex-direction:column;gap:2px"><span class="bf-eyebrow" style="color:var(--fg-3);font-size:11px">Largura impressa</span><span class="bf-mono">12 mm</span></div>
+              <div style="display:flex;flex-direction:column;gap:2px"><span class="bf-eyebrow" style="color:var(--fg-3);font-size:11px">Largura digital</span><span class="bf-mono">100 px</span></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="aspect-ratio:16/9;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 14%"><img src="assets/printer/inst-comu-pos.png" alt="Logo com descritivo" data-zoom="" style="display:block;width:160px;max-width:100%;height:auto;cursor:zoom-in"></div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="bf-h4" style="font-size:var(--text-md)">Logo preferencial</div>
+            <div style="display:flex;gap:24px">
+              <div style="display:flex;flex-direction:column;gap:2px"><span class="bf-eyebrow" style="color:var(--fg-3);font-size:11px">Largura impressa</span><span class="bf-mono">20 mm</span></div>
+              <div style="display:flex;flex-direction:column;gap:2px"><span class="bf-eyebrow" style="color:var(--fg-3);font-size:11px">Largura digital</span><span class="bf-mono">160 px</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex">
+        <a href="https://drive.google.com/open?id=1gUwboqKHKYft3vYuWh88SGmSlS7X4AhC&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border:1px solid var(--border-2);border-radius:5px;color:inherit;text-decoration:none" style-hover="background:var(--bf-off-white)">
+          <span class="bf-small" style="font-size:13px">Baixar arquivos do logo</span>
+          <span class="bf-small" style="color:var(--mn-accent,var(--bf-blue));font-size:13px">↓</span>
+        </a>
+      </div>
+    </section>
+    <section id="inst-respiro" data-nav-title="Área de Não-Interferência" data-nav-parent="marca-institucional" class="pad" style="background:var(--bf-paper);padding:96px 64px 176px;display:flex;flex-direction:column;gap:72px">
+      <div class="bf-eyebrow" style="color:var(--fg-3);margin-bottom:-52px">Marca Institucional <span style="color:var(--border-2)">/</span> Área de Não-Interferência</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;row-gap:15px;column-gap:56px;flex-wrap:wrap">
+        <h2 class="bf-h2" style="margin:0;font-size:var(--text-2xl)">Área de Não-Interferência</h2>
+        <p class="bf-lede" style="font-family:var(--font-sans);margin:0;max-width:46ch">A margem de respiro é medida pela altura da letra g do próprio logo, de modo que a regra funcione em qualquer escala.</p>
+      </div>
+      <div class="g2">
+        <div style="background:var(--bg-3);border-radius:5px;display:flex;align-items:center;justify-content:center;padding:48px 32px;min-height:300px"><div style="position:relative;width:min(100%,457px);aspect-ratio:7306/2892;outline:1px dashed #EC2F3C"><div style="position:absolute;left:0;top:0;width:10.457%;height:26.418%;background:rgba(236,47,60,.08);box-shadow:inset 0 0 0 1px rgba(236,47,60,.45)"><img src="assets/printer/g-inst.png" alt="" style="position:absolute;left:14.594%;top:0;width:70.812%;height:100%;display:block;opacity:.45"></div><div style="position:absolute;right:0;top:0;width:10.457%;height:26.418%;background:rgba(236,47,60,.08);box-shadow:inset 0 0 0 1px rgba(236,47,60,.45)"><img src="assets/printer/g-inst.png" alt="" style="position:absolute;left:14.594%;top:0;width:70.812%;height:100%;display:block;opacity:.45"></div><div style="position:absolute;left:0;bottom:0;width:10.457%;height:26.418%;background:rgba(236,47,60,.08);box-shadow:inset 0 0 0 1px rgba(236,47,60,.45)"><img src="assets/printer/g-inst.png" alt="" style="position:absolute;left:14.594%;top:0;width:70.812%;height:100%;display:block;opacity:.45"></div><div style="position:absolute;right:0;bottom:0;width:10.457%;height:26.418%;background:rgba(236,47,60,.08);box-shadow:inset 0 0 0 1px rgba(236,47,60,.45)"><img src="assets/printer/g-inst.png" alt="" style="position:absolute;left:14.594%;top:0;width:70.812%;height:100%;display:block;opacity:.45"></div><div style="position:absolute;left:10.457%;right:10.457%;top:26.418%;bottom:26.418%;outline:1px dashed var(--border-2)"></div><img src="assets/printer/inst-comu-pos.png" alt="Área de não-interferência" style="position:absolute;left:10.457%;top:26.418%;width:79.086%;height:auto;display:block"><div style="position:absolute;left:10.457%;top:33.852%;width:7.405%;height:26.418%;box-shadow:inset 0 0 0 1px #EC2F3C"></div><div style="position:absolute;left:6.274%;top:33.852%;height:26.418%;width:0;border-left:1px solid #EC2F3C"><div style="position:absolute;left:-4px;top:0;width:8px;border-top:1px solid #EC2F3C"></div><div style="position:absolute;left:-4px;bottom:0;width:8px;border-top:1px solid #EC2F3C"></div><div style="position:absolute;right:6px;top:50%;transform:translateY(-50%);color:#EC2F3C;font-size:11px;font-weight:600;line-height:1">g</div></div></div></div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-self:center">
+          <div style="display:flex;flex-direction:column;gap:8px"><div class="bf-eyebrow">A unidade g</div><p class="bf-body" style="margin:0;max-width:42ch">A altura da letra g do logo, do topo à base da descendente, define a unidade de medida da área de segurança.</p></div>
+          <div style="display:flex;flex-direction:column;gap:8px"><div class="bf-eyebrow">Margem mínima</div><p class="bf-body" style="margin:0;max-width:42ch">Nenhum texto, imagem ou borda entra na área equivalente a 1g em cada lado. Em suportes apertados, aumente a margem em vez de reduzir o logo.</p></div>
+        </div>
+      </div>
+      <div style="display:flex">
+        <a href="https://drive.google.com/open?id=1gUwboqKHKYft3vYuWh88SGmSlS7X4AhC&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border:1px solid var(--border-2);border-radius:5px;color:inherit;text-decoration:none" style-hover="background:var(--bf-off-white)">
+          <span class="bf-small" style="font-size:13px">Baixar arquivos do logo</span>
+          <span class="bf-small" style="color:var(--mn-accent,var(--bf-blue));font-size:13px">↓</span>
+        </a>
+      </div>
+    </section>
+    <section id="inst-cuidados" data-nav-title="Cuidados na Veiculação" data-nav-parent="marca-institucional" class="pad" style="background:var(--bf-paper);padding:96px 64px 176px;display:flex;flex-direction:column;gap:72px">
+      <div class="bf-eyebrow" style="color:var(--fg-3);margin-bottom:-52px">Marca Institucional <span style="color:var(--border-2)">/</span> Cuidados na Veiculação</div>
+      <h2 class="bf-h2" style="margin:0;font-size:var(--text-2xl)">Cuidados na Veiculação</h2>
+      <div class="g3" style="gap:16px">
+        <div style="display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:4/3;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center"><img src="assets/printer/inst-comu-pos.png" alt="" style="display:block;width:64%;height:auto;"><div style="position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#333333;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;font-weight:600">✓</div></div><div class="bf-small" style="color:#333333">Uso correto: proporção, cores e respiro originais</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:4/3;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center"><img src="assets/printer/inst-comu-pos.png" alt="" style="display:block;width:64%;height:auto;transform:scale(1.35,.7)"><div style="position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#EC2F3C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;font-weight:600">✕</div></div><div class="bf-small" style="color:var(--fg-3)">Não distorcer ou esticar</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:4/3;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center"><img src="assets/printer/inst-comu-pos.png" alt="" style="display:block;width:64%;height:auto;transform:rotate(-14deg)"><div style="position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#EC2F3C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;font-weight:600">✕</div></div><div class="bf-small" style="color:var(--fg-3)">Não rotacionar</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:4/3;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center"><div style="width:64%;aspect-ratio:5778/1364;background:#2D7FF9;-webkit-mask:url(assets/printer/inst-comu-pos.png) center/contain no-repeat;mask:url(assets/printer/inst-comu-pos.png) center/contain no-repeat"></div><div style="position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#EC2F3C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;font-weight:600">✕</div></div><div class="bf-small" style="color:var(--fg-3)">Não aplicar cores fora da paleta</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:4/3;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center"><div style="width:64%;aspect-ratio:5778/1364;background:linear-gradient(90deg,#EC2F3C,#F2A33A);-webkit-mask:url(assets/printer/inst-comu-pos.png) center/contain no-repeat;mask:url(assets/printer/inst-comu-pos.png) center/contain no-repeat"></div><div style="position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#EC2F3C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;font-weight:600">✕</div></div><div class="bf-small" style="color:var(--fg-3)">Não aplicar gradientes</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:4/3;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center"><img src="assets/printer/inst-comu-pos.png" alt="" style="display:block;width:64%;height:auto;filter:drop-shadow(6px 8px 6px rgba(0,0,0,.45))"><div style="position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#EC2F3C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;font-weight:600">✕</div></div><div class="bf-small" style="color:var(--fg-3)">Não aplicar sombras</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:4/3;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center"><img src="assets/printer/inst-comu-pos.png" alt="" style="display:block;width:64%;height:auto;filter:drop-shadow(1.5px 0 0 #EC2F3C) drop-shadow(-1.5px 0 0 #EC2F3C) drop-shadow(0 1.5px 0 #EC2F3C) drop-shadow(0 -1.5px 0 #EC2F3C)"><div style="position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#EC2F3C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;font-weight:600">✕</div></div><div class="bf-small" style="color:var(--fg-3)">Não aplicar contornos</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:4/3;background:#3C1824;border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center"><img src="assets/printer/inst-comu-pos.png" alt="" style="display:block;width:64%;height:auto;"><div style="position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#EC2F3C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;font-weight:600">✕</div></div><div class="bf-small" style="color:var(--fg-3)">Não aplicar sobre fundos sem contraste</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:4/3;background:#999;border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center"><img src="assets/printer/foto/foto-05.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><img src="assets/printer/inst-comu-pos.png" alt="" style="position:relative;display:block;width:64%;height:auto"><div style="position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#EC2F3C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;font-weight:600">✕</div></div><div class="bf-small" style="color:var(--fg-3)">Não aplicar sobre imagens com muita informação</div></div>
+      </div>
+      <div style="display:flex">
+        <a href="https://drive.google.com/open?id=1gUwboqKHKYft3vYuWh88SGmSlS7X4AhC&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border:1px solid var(--border-2);border-radius:5px;color:inherit;text-decoration:none" style-hover="background:var(--bf-off-white)">
+          <span class="bf-small" style="font-size:13px">Baixar arquivos do logo</span>
+          <span class="bf-small" style="color:var(--mn-accent,var(--bf-blue));font-size:13px">↓</span>
+        </a>
+      </div>
+    </section>
+    <!-- ===================== FIM: MARCA INSTITUCIONAL ===================== -->
+
+    <!-- ============================================================
+         MARCA 30 ANOS — divisor + subseções da assinatura comemorativa.
+    ============================================================= -->
+    <section id="marca-30-anos" data-nav-title="Marca 30 Anos" class="pad" style="position:relative;overflow:hidden;background:var(--bg-ink);color:#fff;padding:176px 64px;display:flex;flex-direction:column;gap:40px">
+      <div class="bf-eyebrow" style="color:rgba(255,255,255,.6);position:relative">Grupo Printer · Edição comemorativa</div>
+      <h2 class="bf-h1" style="margin:0;position:relative;font-size:var(--text-3xl);max-width:min(560px,58%)">Marca 30 Anos</h2>
+    </section>
+    <section id="m30-logo" data-nav-title="Logo Preferencial" data-nav-parent="marca-30-anos" class="pad" style="background:var(--bf-paper);padding:96px 64px 176px;display:flex;flex-direction:column;gap:72px">
+      <div class="bf-eyebrow" style="color:var(--fg-3);margin-bottom:-52px">Marca 30 Anos <span style="color:var(--border-2)">/</span> Logo Preferencial</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;row-gap:15px;column-gap:56px;flex-wrap:wrap">
+        <h2 class="bf-h2" style="margin:0;font-size:var(--text-2xl)">Logo Preferencial 30 Anos</h2>
+        <p class="bf-lede" style="font-family: var(--font-sans); margin: 0; max-width: 60ch; width: 650px">A assinatura comemorativa de 30 anos é usada durante o ano de celebração, de [mês/ano] a [mês/ano]. Ela substitui o logo institucional no site e em peças institucionais de destaque, como em algumas apresentações, eventos e brindes. Nas redes sociais e em peças de rotina, mantém-se o logo institucional, e a celebração aparece pelo conteúdo e pelo selo 30 Anos quando fizer sentido.</p>
+      </div>
+      <div class="g3" style="gap:16px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="aspect-ratio:4/3;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;box-shadow:inset 0 0 0 1px var(--border-1);"><img src="assets/printer/30-comu-pos.png" alt="Positivo — fundos claros" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div>
+          <div class="bf-small" style="color:var(--fg-3)">Positivo — fundos claros</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="aspect-ratio:4/3;background:#333333;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;"><img src="assets/printer/30-comu-neg.png" alt="Negativo — fundos escuros" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div>
+          <div class="bf-small" style="color:var(--fg-3)">Negativo — fundos escuros</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="aspect-ratio:4/3;background:#3C1824;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;"><img src="assets/printer/30-comu-neg.png" alt="Negativo sobre bordô" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div>
+          <div class="bf-small" style="color:var(--fg-3)">Negativo — fundo bordô</div>
+        </div>
+      </div>
+      <div style="display:flex">
+        <a href="https://drive.google.com/open?id=1gUwboqKHKYft3vYuWh88SGmSlS7X4AhC&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border:1px solid var(--border-2);border-radius:5px;color:inherit;text-decoration:none" style-hover="background:var(--bf-off-white)">
+          <span class="bf-small" style="font-size:13px">Baixar logo 30 anos</span>
+          <span class="bf-small" style="color:var(--mn-accent,var(--bf-blue));font-size:13px">↓</span>
+        </a>
+      </div>
+    </section>
+    <section id="m30-selo" data-nav-title="Selo 30 Anos" data-nav-parent="marca-30-anos" class="pad" style="background:var(--bf-paper);padding:96px 64px 176px;display:flex;flex-direction:column;gap:72px">
+      <div class="bf-eyebrow" style="color:var(--fg-3);margin-bottom:-52px">Marca 30 Anos <span style="color:var(--border-2)">/</span> Selo 30 Anos</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;row-gap:15px;column-gap:56px;flex-wrap:wrap">
+        <h2 class="bf-h2" style="margin:0;font-size:var(--text-2xl)">Selo 30 Anos</h2>
+        
+      </div>
+      <div class="g4" style="gap:24px 16px"><div style="display:flex;flex-direction:column;gap:10px"><div style="height:170px;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 30%;"><img src="assets/printer/30-selo-vermelho.png" alt="Logo vermelho · fundo branco" data-zoom="" style="display:block;max-width:100%;max-height:30%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo vermelho · fundo branco</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="height:170px;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 30%;"><img src="assets/printer/30-selo-bordo.png" alt="Logo bordô · fundo branco" data-zoom="" style="display:block;max-width:100%;max-height:30%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo bordô · fundo branco</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="height:170px;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 30%;"><img src="assets/printer/30-selo-cinza-escuro.png" alt="Logo cinza escuro · fundo branco" data-zoom="" style="display:block;max-width:100%;max-height:30%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo cinza escuro · fundo branco</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="height:170px;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 30%;"><img src="assets/printer/30-selo-preto.png" alt="Logo preto · fundo branco" data-zoom="" style="display:block;max-width:100%;max-height:30%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo preto · fundo branco</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="height:170px;background:#EC2F3C;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 30%;"><img src="assets/printer/30-selo-branco.png" alt="Logo branco · fundo vermelho" data-zoom="" style="display:block;max-width:100%;max-height:30%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo branco · fundo vermelho</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="height:170px;background:#3C1824;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 30%;"><img src="assets/printer/30-selo-branco.png" alt="Logo branco · fundo bordô" data-zoom="" style="display:block;max-width:100%;max-height:30%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo branco · fundo bordô</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="height:170px;background:#333333;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 30%;"><img src="assets/printer/30-selo-branco.png" alt="Logo branco · fundo cinza escuro" data-zoom="" style="display:block;max-width:100%;max-height:30%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo branco · fundo cinza escuro</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="height:170px;background:#000000;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 30%;"><img src="assets/printer/30-selo-branco.png" alt="Logo branco · fundo preto" data-zoom="" style="display:block;max-width:100%;max-height:30%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo branco · fundo preto</div></div></div>
+      <div style="display:flex">
+        <a href="https://drive.google.com/open?id=1gUwboqKHKYft3vYuWh88SGmSlS7X4AhC&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border:1px solid var(--border-2);border-radius:5px;color:inherit;text-decoration:none" style-hover="background:var(--bf-off-white)">
+          <span class="bf-small" style="font-size:13px">Baixar selo 30 anos</span>
+          <span class="bf-small" style="color:var(--mn-accent,var(--bf-blue));font-size:13px">↓</span>
+        </a>
+      </div>
+    </section>
+    <section id="m30-mono" data-nav-title="Versões Monocromáticas" data-nav-parent="marca-30-anos" class="pad" style="background:var(--bf-paper);padding:96px 64px 176px;display:flex;flex-direction:column;gap:72px">
+      <div class="bf-eyebrow" style="color:var(--fg-3);margin-bottom:-52px">Marca 30 Anos <span style="color:var(--border-2)">/</span> Versões Monocromáticas</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;row-gap:15px;column-gap:56px;flex-wrap:wrap">
+        <h2 class="bf-h2" style="margin:0;font-size:var(--text-2xl)">Versões Monocromáticas</h2>
+        <p class="bf-lede" style="font-family:var(--font-sans);margin:0;max-width:46ch">Para impressões em uma cor, gravações e fundos em que a versão preferencial não tem contraste.</p>
+      </div>
+      <div class="g4" style="gap:24px 16px"><div style="display:flex;flex-direction:column;gap:10px"><div style="height:150px;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;"><img src="assets/printer/30-mono-vermelho.png" alt="Logo vermelho · fundo branco" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo vermelho · fundo branco</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="height:150px;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;"><img src="assets/printer/30-mono-bordo.png" alt="Logo bordô · fundo branco" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo bordô · fundo branco</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="height:150px;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;"><img src="assets/printer/30-mono-cinza-escuro.png" alt="Logo cinza escuro · fundo branco" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo cinza escuro · fundo branco</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="height:150px;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;"><img src="assets/printer/30-mono-preto.png" alt="Logo preto · fundo branco" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo preto · fundo branco</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="height:150px;background:#EC2F3C;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;"><img src="assets/printer/30-mono-branco.png" alt="Logo branco · fundo vermelho" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo branco · fundo vermelho</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="height:150px;background:#3C1824;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;"><img src="assets/printer/30-mono-branco.png" alt="Logo branco · fundo bordô" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo branco · fundo bordô</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="height:150px;background:#333333;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;"><img src="assets/printer/30-mono-branco.png" alt="Logo branco · fundo cinza escuro" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo branco · fundo cinza escuro</div></div><div style="display:flex;flex-direction:column;gap:10px"><div style="height:150px;background:#000000;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 12%;"><img src="assets/printer/30-mono-branco.png" alt="Logo branco · fundo preto" data-zoom="" style="display:block;max-width:100%;max-height:60%;object-fit:contain;cursor:zoom-in"></div><div class="bf-small" style="color:var(--fg-3)">Logo branco · fundo preto</div></div></div>
+      <div style="display:flex">
+        <a href="https://drive.google.com/open?id=1gUwboqKHKYft3vYuWh88SGmSlS7X4AhC&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border:1px solid var(--border-2);border-radius:5px;color:inherit;text-decoration:none" style-hover="background:var(--bf-off-white)">
+          <span class="bf-small" style="font-size:13px">Baixar versões monocromáticas</span>
+          <span class="bf-small" style="color:var(--mn-accent,var(--bf-blue));font-size:13px">↓</span>
+        </a>
+      </div>
+    </section>
+    <section id="m30-reducao" data-nav-title="Redução Máxima" data-nav-parent="marca-30-anos" class="pad" style="background:var(--bf-paper);padding:96px 64px 176px;display:flex;flex-direction:column;gap:72px">
+      <div class="bf-eyebrow" style="color:var(--fg-3);margin-bottom:-52px">Marca 30 Anos <span style="color:var(--border-2)">/</span> Redução Máxima</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;row-gap:15px;column-gap:56px;flex-wrap:wrap">
+        <h2 class="bf-h2" style="margin:0;font-size:var(--text-2xl)">Redução Máxima</h2>
+        <p class="bf-lede" style="font-family:var(--font-sans);margin:0;max-width:46ch">Abaixo destas larguras mínimas a assinatura perde legibilidade. As medidas se referem à largura total da imagem.</p>
+      </div>
+      <div class="g2" style="gap:40px">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="aspect-ratio:16/9;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 14%"><img src="assets/printer/30-comu-pos.png" alt="Logo 30 anos com descritivo" data-zoom="" style="display:block;width:215px;max-width:100%;height:auto;cursor:zoom-in"></div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="bf-h4" style="font-size:var(--text-md)">Logo 30 anos</div>
+            <div style="display:flex;gap:24px">
+              <div style="display:flex;flex-direction:column;gap:2px"><span class="bf-eyebrow" style="color:var(--fg-3);font-size:11px">Largura impressa</span><span class="bf-mono">30 mm</span></div>
+              <div style="display:flex;flex-direction:column;gap:2px"><span class="bf-eyebrow" style="color:var(--fg-3);font-size:11px">Largura digital</span><span class="bf-mono">215 px</span></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="aspect-ratio:16/9;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 14%"><img src="assets/printer/30-selo-vermelho.png" alt="Selo 30 anos" data-zoom="" style="display:block;width:35px;max-width:100%;height:auto;object-fit:contain;cursor:zoom-in"></div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="bf-h4" style="font-size:var(--text-md)">Selo 30 anos</div>
+            <div style="display:flex;gap:24px">
+              <div style="display:flex;flex-direction:column;gap:2px"><span class="bf-eyebrow" style="color:var(--fg-3);font-size:11px">Largura impressa</span><span class="bf-mono">8 mm</span></div>
+              <div style="display:flex;flex-direction:column;gap:2px"><span class="bf-eyebrow" style="color:var(--fg-3);font-size:11px">Largura digital</span><span class="bf-mono">35 px</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex">
+        <a href="https://drive.google.com/open?id=1gUwboqKHKYft3vYuWh88SGmSlS7X4AhC&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border:1px solid var(--border-2);border-radius:5px;color:inherit;text-decoration:none" style-hover="background:var(--bf-off-white)">
+          <span class="bf-small" style="font-size:13px">Baixar arquivos do logo</span>
+          <span class="bf-small" style="color:var(--mn-accent,var(--bf-blue));font-size:13px">↓</span>
+        </a>
+      </div>
+    </section>
+    <section id="m30-respiro" data-nav-title="Área de Não-Interferência" data-nav-parent="marca-30-anos" class="pad" style="background:var(--bf-paper);padding:96px 64px 176px;display:flex;flex-direction:column;gap:72px">
+      <div class="bf-eyebrow" style="color:var(--fg-3);margin-bottom:-52px">Marca 30 Anos <span style="color:var(--border-2)">/</span> Área de Não-Interferência</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;row-gap:15px;column-gap:56px;flex-wrap:wrap">
+        <h2 class="bf-h2" style="margin:0;font-size:var(--text-2xl)">Área de Não-Interferência</h2>
+        <p class="bf-lede" style="font-family:var(--font-sans);margin:0;max-width:46ch">A margem de respiro é medida pela altura da letra g do próprio logo, de modo que a regra funcione em qualquer escala.</p>
+      </div>
+      <div class="g2">
+        <div style="background:var(--bg-3);border-radius:5px;display:flex;align-items:center;justify-content:center;padding:48px 32px;min-height:300px"><div style="position:relative;width:min(100%,578px);aspect-ratio:9250/2892;outline:1px dashed #EC2F3C"><div style="position:absolute;left:0;top:0;width:8.259%;height:26.418%;background:rgba(236,47,60,.08);box-shadow:inset 0 0 0 1px rgba(236,47,60,.45)"><img src="assets/printer/g-30.png" alt="" style="position:absolute;left:14.594%;top:0;width:70.812%;height:100%;display:block;opacity:.45"></div><div style="position:absolute;right:0;top:0;width:8.259%;height:26.418%;background:rgba(236,47,60,.08);box-shadow:inset 0 0 0 1px rgba(236,47,60,.45)"><img src="assets/printer/g-30.png" alt="" style="position:absolute;left:14.594%;top:0;width:70.812%;height:100%;display:block;opacity:.45"></div><div style="position:absolute;left:0;bottom:0;width:8.259%;height:26.418%;background:rgba(236,47,60,.08);box-shadow:inset 0 0 0 1px rgba(236,47,60,.45)"><img src="assets/printer/g-30.png" alt="" style="position:absolute;left:14.594%;top:0;width:70.812%;height:100%;display:block;opacity:.45"></div><div style="position:absolute;right:0;bottom:0;width:8.259%;height:26.418%;background:rgba(236,47,60,.08);box-shadow:inset 0 0 0 1px rgba(236,47,60,.45)"><img src="assets/printer/g-30.png" alt="" style="position:absolute;left:14.594%;top:0;width:70.812%;height:100%;display:block;opacity:.45"></div><div style="position:absolute;left:8.259%;right:8.259%;top:26.418%;bottom:26.418%;outline:1px dashed var(--border-2)"></div><img src="assets/printer/30-comu-pos.png" alt="Área de não-interferência" style="position:absolute;left:8.259%;top:26.418%;width:83.481%;height:auto;display:block"><div style="position:absolute;left:8.259%;top:33.852%;width:5.849%;height:26.418%;box-shadow:inset 0 0 0 1px #EC2F3C"></div><div style="position:absolute;left:4.955%;top:33.852%;height:26.418%;width:0;border-left:1px solid #EC2F3C"><div style="position:absolute;left:-4px;top:0;width:8px;border-top:1px solid #EC2F3C"></div><div style="position:absolute;left:-4px;bottom:0;width:8px;border-top:1px solid #EC2F3C"></div><div style="position:absolute;right:6px;top:50%;transform:translateY(-50%);color:#EC2F3C;font-size:11px;font-weight:600;line-height:1">g</div></div></div></div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-self:center">
+          <div style="display:flex;flex-direction:column;gap:8px"><div class="bf-eyebrow">A unidade g</div><p class="bf-body" style="margin:0;max-width:42ch">A altura da letra g do logo, do topo à base da descendente, define a unidade de medida da área de segurança.</p></div>
+          <div style="display:flex;flex-direction:column;gap:8px"><div class="bf-eyebrow">Margem mínima</div><p class="bf-body" style="margin:0;max-width:42ch">Nenhum texto, imagem ou borda entra na área equivalente a 1g em cada lado. Em suportes apertados, aumente a margem em vez de reduzir o logo.</p></div>
+        </div>
+      </div>
+      <div style="display:flex">
+        <a href="https://drive.google.com/open?id=1gUwboqKHKYft3vYuWh88SGmSlS7X4AhC&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border:1px solid var(--border-2);border-radius:5px;color:inherit;text-decoration:none" style-hover="background:var(--bf-off-white)">
+          <span class="bf-small" style="font-size:13px">Baixar arquivos do logo</span>
+          <span class="bf-small" style="color:var(--mn-accent,var(--bf-blue));font-size:13px">↓</span>
+        </a>
+      </div>
+    </section>
+    <section id="m30-cuidados" data-nav-title="Cuidados na Veiculação" data-nav-parent="marca-30-anos" class="pad" style="background:var(--bf-paper);padding:96px 64px 176px;display:flex;flex-direction:column;gap:72px">
+      <div class="bf-eyebrow" style="color:var(--fg-3);margin-bottom:-52px">Marca 30 Anos <span style="color:var(--border-2)">/</span> Cuidados na Veiculação</div>
+      <h2 class="bf-h2" style="margin:0;font-size:var(--text-2xl)">Cuidados na Veiculação</h2>
+      <div class="g3" style="gap:16px">
+        <div style="display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:4/3;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center"><img src="assets/printer/30-comu-pos.png" alt="" style="display:block;width:72%;height:auto;"><div style="position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#333333;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;font-weight:600">✓</div></div><div class="bf-small" style="color:#333333">Uso correto: proporção, cores e respiro originais</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:4/3;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center"><img src="assets/printer/30-comu-pos.png" alt="" style="display:block;width:72%;height:auto;transform:scale(1.35,.7)"><div style="position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#EC2F3C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;font-weight:600">✕</div></div><div class="bf-small" style="color:var(--fg-3)">Não distorcer ou esticar</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:4/3;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center"><img src="assets/printer/30-comu-pos.png" alt="" style="display:block;width:72%;height:auto;transform:rotate(-14deg)"><div style="position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#EC2F3C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;font-weight:600">✕</div></div><div class="bf-small" style="color:var(--fg-3)">Não rotacionar</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:4/3;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center"><div style="width:72%;aspect-ratio:7722/1364;background:#2D7FF9;-webkit-mask:url(assets/printer/30-comu-pos.png) center/contain no-repeat;mask:url(assets/printer/30-comu-pos.png) center/contain no-repeat"></div><div style="position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#EC2F3C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;font-weight:600">✕</div></div><div class="bf-small" style="color:var(--fg-3)">Não aplicar cores fora da paleta</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:4/3;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center"><div style="width:72%;aspect-ratio:7722/1364;background:linear-gradient(90deg,#EC2F3C,#F2A33A);-webkit-mask:url(assets/printer/30-comu-pos.png) center/contain no-repeat;mask:url(assets/printer/30-comu-pos.png) center/contain no-repeat"></div><div style="position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#EC2F3C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;font-weight:600">✕</div></div><div class="bf-small" style="color:var(--fg-3)">Não aplicar gradientes</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:4/3;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center"><img src="assets/printer/30-comu-pos.png" alt="" style="display:block;width:72%;height:auto;filter:drop-shadow(6px 8px 6px rgba(0,0,0,.45))"><div style="position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#EC2F3C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;font-weight:600">✕</div></div><div class="bf-small" style="color:var(--fg-3)">Não aplicar sombras</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:4/3;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center"><img src="assets/printer/30-comu-pos.png" alt="" style="display:block;width:72%;height:auto;filter:drop-shadow(1.5px 0 0 #EC2F3C) drop-shadow(-1.5px 0 0 #EC2F3C) drop-shadow(0 1.5px 0 #EC2F3C) drop-shadow(0 -1.5px 0 #EC2F3C)"><div style="position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#EC2F3C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;font-weight:600">✕</div></div><div class="bf-small" style="color:var(--fg-3)">Não aplicar contornos</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:4/3;background:#3C1824;border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center"><img src="assets/printer/30-comu-pos.png" alt="" style="display:block;width:72%;height:auto;"><div style="position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#EC2F3C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;font-weight:600">✕</div></div><div class="bf-small" style="color:var(--fg-3)">Não aplicar sobre fundos sem contraste</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:4/3;background:#999;border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center"><img src="assets/printer/foto/foto-05.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><img src="assets/printer/30-comu-pos.png" alt="" style="position:relative;display:block;width:72%;height:auto"><div style="position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#EC2F3C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;font-weight:600">✕</div></div><div class="bf-small" style="color:var(--fg-3)">Não aplicar sobre imagens com muita informação</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:4/3;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--border-1);border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center"><div style="display:flex;align-items:center;gap:4%;width:76%"><img src="assets/printer/inst-comu-pos.png" alt="" style="display:block;width:58%;height:auto;flex:none"><img src="assets/printer/30-selo-vermelho.png" alt="" style="display:block;width:38%;height:auto;flex:none"></div><div style="position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#EC2F3C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;font-weight:600">✕</div></div><div class="bf-small" style="color:var(--fg-3)">Não alterar a proporção entre o selo 30 e o logo</div></div>
+      </div>
+      <div style="display:flex">
+        <a href="https://drive.google.com/open?id=1gUwboqKHKYft3vYuWh88SGmSlS7X4AhC&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border:1px solid var(--border-2);border-radius:5px;color:inherit;text-decoration:none" style-hover="background:var(--bf-off-white)">
+          <span class="bf-small" style="font-size:13px">Baixar arquivos do logo</span>
+          <span class="bf-small" style="color:var(--mn-accent,var(--bf-blue));font-size:13px">↓</span>
+        </a>
+      </div>
+    </section>
+    <!-- ===================== FIM: MARCA 30 ANOS ===================== -->
+
+    <!-- ============================================================
+         IDENTIDADE VISUAL — divisor + 12 subseções.
+    ============================================================= -->
+    <section id="identidade-visual" data-nav-title="Identidade Visual" class="pad" style="position:relative;overflow:hidden;background:var(--bg-ink);color:#fff;padding:176px 64px;display:flex;flex-direction:column;gap:40px">
+      <div class="bf-eyebrow" style="color:rgba(255,255,255,.6);position:relative">Grupo Printer</div>
+      <h2 class="bf-h1" style="margin:0;position:relative;font-size:var(--text-3xl);max-width:min(560px,58%)">Identidade Visual</h2>
+      
+    </section>
+
+    <section id="iv-paleta" data-nav-title="Paleta Institucional" data-nav-parent="identidade-visual" class="pad" style="background:var(--bf-paper);padding:96px 64px 176px;display:flex;flex-direction:column;gap:72px">
+      <div class="bf-eyebrow" style="color:var(--fg-3);margin-bottom:-52px">Identidade Visual <span style="color:var(--border-2)">/</span> Paleta Institucional</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;row-gap:15px;column-gap:56px;flex-wrap:wrap">
+        <h2 class="bf-h2" style="margin:0;font-size:var(--text-2xl)">Paleta Institucional</h2>
+        <p class="bf-lede" style="font-family:var(--font-sans);margin:0;max-width:46ch">As cores presentes no logo: cinza escuro, vermelho, cinza claro e bordô.</p>
+      </div>
+      <div class="g4" style="gap:0;border-radius:5px;overflow:hidden">
+        <div style="background:#333333;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:320px;color:#fff">
+          <div class="bf-h4" style="font-size:var(--text-lg);color:#fff">Cinza Escuro</div>
+          <dl style="margin:0;display:grid;grid-template-columns:auto auto;justify-content:start;gap:6px 12px;align-content:end">
+            <dt class="bf-mono" style="font-size:11px;opacity:.65">HEX</dt><dd class="bf-mono" data-copy="" style="margin:0;font-size:11px;cursor:copy" title="Clique para copiar">#333333</dd>
+            <dt class="bf-mono" style="font-size:11px;opacity:.65">RGB</dt><dd class="bf-mono" data-copy="" style="margin:0;font-size:11px;cursor:copy" title="Clique para copiar">51, 51, 51</dd>
+            <dt class="bf-mono" style="font-size:11px;opacity:.65">CMYK</dt><dd class="bf-mono" data-copy="" style="margin:0;font-size:11px;cursor:copy" title="Clique para copiar">0 / 0 / 0 / 85</dd>
+            <dt class="bf-mono" style="font-size:11px;opacity:.65">Pantone</dt><dd class="bf-mono" data-copy="" style="margin:0;font-size:11px;cursor:copy" title="Clique para copiar">PANTONE Cool Gray 11</dd>
+          </dl>
+        </div>
+        <div style="background:#EC2F3C;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:320px;color:#fff">
+          <div class="bf-h4" style="font-size:var(--text-lg);color:#fff">Vermelho</div>
+          <dl style="margin:0;display:grid;grid-template-columns:auto auto;justify-content:start;gap:6px 12px;align-content:end">
+            <dt class="bf-mono" style="font-size:11px;opacity:.65">HEX</dt><dd class="bf-mono" data-copy="" style="margin:0;font-size:11px;cursor:copy" title="Clique para copiar">#EC2F3C</dd>
+            <dt class="bf-mono" style="font-size:11px;opacity:.65">RGB</dt><dd class="bf-mono" data-copy="" style="margin:0;font-size:11px;cursor:copy" title="Clique para copiar">236, 47, 60</dd>
+            <dt class="bf-mono" style="font-size:11px;opacity:.65">CMYK</dt><dd class="bf-mono" data-copy="" style="margin:0;font-size:11px;cursor:copy" title="Clique para copiar">0 / 88 / 82 / 0</dd>
+            <dt class="bf-mono" style="font-size:11px;opacity:.65">Pantone</dt><dd class="bf-mono" data-copy="" style="margin:0;font-size:11px;cursor:copy" title="Clique para copiar">PANTONE 1788</dd>
+          </dl>
+        </div>
+        <div style="background:#E9E9E9;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:320px;color:#333333">
+          <div class="bf-h4" style="font-size:var(--text-lg);color:#333333">Cinza Claro</div>
+          <dl style="margin:0;display:grid;grid-template-columns:auto auto;justify-content:start;gap:6px 12px;align-content:end">
+            <dt class="bf-mono" style="font-size:11px;opacity:.65">HEX</dt><dd class="bf-mono" data-copy="" style="margin:0;font-size:11px;cursor:copy" title="Clique para copiar">#E9E9E9</dd>
+            <dt class="bf-mono" style="font-size:11px;opacity:.65">RGB</dt><dd class="bf-mono" data-copy="" style="margin:0;font-size:11px;cursor:copy" title="Clique para copiar">233, 233, 233</dd>
+            <dt class="bf-mono" style="font-size:11px;opacity:.65">CMYK</dt><dd class="bf-mono" data-copy="" style="margin:0;font-size:11px;cursor:copy" title="Clique para copiar">0 / 0 / 0 / 9</dd>
+            <dt class="bf-mono" style="font-size:11px;opacity:.65">Pantone</dt><dd class="bf-mono" data-copy="" style="margin:0;font-size:11px;cursor:copy" title="Clique para copiar">PANTONE Cool Gray 1</dd>
+          </dl>
+        </div>
+        <div style="background:#3C1824;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:320px;color:#fff">
+          <div class="bf-h4" style="font-size:var(--text-lg);color:#fff">Bordô</div>
+          <dl style="margin:0;display:grid;grid-template-columns:auto auto;justify-content:start;gap:6px 12px;align-content:end">
+            <dt class="bf-mono" style="font-size:11px;opacity:.65">HEX</dt><dd class="bf-mono" data-copy="" style="margin:0;font-size:11px;cursor:copy" title="Clique para copiar">#3C1824</dd>
+            <dt class="bf-mono" style="font-size:11px;opacity:.65">RGB</dt><dd class="bf-mono" data-copy="" style="margin:0;font-size:11px;cursor:copy" title="Clique para copiar">60, 24, 36</dd>
+            <dt class="bf-mono" style="font-size:11px;opacity:.65">CMYK</dt><dd class="bf-mono" data-copy="" style="margin:0;font-size:11px;cursor:copy" title="Clique para copiar">36 / 84 / 59 / 85</dd>
+            <dt class="bf-mono" style="font-size:11px;opacity:.65">Pantone</dt><dd class="bf-mono" data-copy="" style="margin:0;font-size:11px;cursor:copy" title="Clique para copiar">PANTONE 4975</dd>
+          </dl>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:32px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px 56px;flex-wrap:wrap"><h3 class="bf-h3" style="margin:0;font-size:var(--text-xl)">Proporção de uso</h3><p class="bf-body" style="margin:0;max-width:52ch;color:var(--fg-2)">O uso do fundo claro na maioria das peças é essencial para garantir uma identidade clean e moderna.</p></div>
+        <div style="display:flex;height:120px;border-radius:5px;overflow:hidden"><div style="flex:0 0 25%;min-width:0;position:relative;background:#333333"><span class="bf-small" style="position:absolute;left:12px;bottom:12px;color:#fff;font-weight:600">25%</span></div><div style="flex:0 0 55%;min-width:0;position:relative;background:#E9E9E9"><span class="bf-small" style="position:absolute;left:12px;bottom:12px;color:#333333;font-weight:600">55%</span></div><div style="flex:0 0 12%;min-width:0;position:relative;background:#EC2F3C"><span class="bf-small" style="position:absolute;left:12px;bottom:12px;color:#fff;font-weight:600">12%</span></div><div style="flex:0 0 8%;min-width:0;position:relative;background:#3C1824"><span class="bf-small" style="position:absolute;left:12px;bottom:12px;color:#fff;font-weight:600">8%</span></div></div>
+        <div style="display:flex;flex-direction:column;border-top:1px solid var(--border-1)"><div data-m="pal" style="display:grid;grid-template-columns:minmax(120px,1fr) 48px minmax(0,3fr);gap:24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--border-1)"><div style="display:flex;align-items:center;gap:10px"><span style="width:12px;height:12px;border-radius:50%;background:#333333;flex:none;align-self:center"></span><span class="bf-body" style="color:#333333;font-weight:600">Cinza Escuro</span></div><span class="bf-mono" style="font-size:13px;color:var(--fg-3)">25%</span><p class="bf-body" style="margin:0;color:var(--fg-2);max-width:70ch">Utilização em textos sob o fundo claro e em backgrounds.</p></div><div data-m="pal" style="display:grid;grid-template-columns:minmax(120px,1fr) 48px minmax(0,3fr);gap:24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--border-1)"><div style="display:flex;align-items:center;gap:10px"><span style="width:12px;height:12px;border-radius:50%;background:#E9E9E9;box-shadow:inset 0 0 0 1px var(--border-2);flex:none;align-self:center"></span><span class="bf-body" style="color:#333333;font-weight:600">Cinza Claro</span></div><span class="bf-mono" style="font-size:13px;color:var(--fg-3)">55%</span><p class="bf-body" style="margin:0;color:var(--fg-2);max-width:70ch">Utilização preferencial para backgrounds. Pode ser utilizado em texto somente em cima do Cinza Escuro.</p></div><div data-m="pal" style="display:grid;grid-template-columns:minmax(120px,1fr) 48px minmax(0,3fr);gap:24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--border-1)"><div style="display:flex;align-items:center;gap:10px"><span style="width:12px;height:12px;border-radius:50%;background:#EC2F3C;flex:none;align-self:center"></span><span class="bf-body" style="color:#333333;font-weight:600">Vermelho</span></div><span class="bf-mono" style="font-size:13px;color:var(--fg-3)">12%</span><p class="bf-body" style="margin:0;color:var(--fg-2);max-width:70ch">Utilização pontual em momentos de destaque.</p></div><div data-m="pal" style="display:grid;grid-template-columns:minmax(120px,1fr) 48px minmax(0,3fr);gap:24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--border-1)"><div style="display:flex;align-items:center;gap:10px"><span style="width:12px;height:12px;border-radius:50%;background:#3C1824;flex:none;align-self:center"></span><span class="bf-body" style="color:#333333;font-weight:600">Bordô</span></div><span class="bf-mono" style="font-size:13px;color:var(--fg-3)">8%</span><p class="bf-body" style="margin:0;color:var(--fg-2);max-width:70ch">Não deve ser utilizado em textos. Utilização em backgrounds em seções de destaque e afins.</p></div></div>
+      </div>
+    </section>
+
+
+    <section id="iv-grafismos" data-nav-title="Grafismos" data-nav-parent="identidade-visual" class="pad" style="background: var(--bf-paper); padding: 96px 64px 176px; display: flex; flex-direction: column; gap: 72px">
+      <div class="bf-eyebrow" style="color:var(--fg-3);margin-bottom:-52px">Identidade Visual <span style="color:var(--border-2)">/</span> Grafismos</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;row-gap:15px;column-gap:56px;flex-wrap:wrap">
+        <h2 class="bf-h2" style="margin:0;font-size:var(--text-2xl)">Grafismos</h2>
+        <p class="bf-lede" style="font-family:var(--font-sans);margin:0;max-width:46ch">A marca tem dois grafismos, ambos derivados da letra N do logo: o N e a barra.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px 56px;flex-wrap:wrap"><h3 class="bf-h3" style="margin:0;font-size:var(--text-xl)">Grafismo N</h3><p class="bf-body" style="margin:0;max-width:52ch;color:var(--fg-2)">A letra N do logo, aplicada de forma vetorial e em grande escala. Pode ser usada sobre fundo em gradiente vermelho e interagindo com fotografias.</p></div>
+        <div data-m="stack" style="display:flex;gap:16px"><div style="flex:1.992 1 0;min-width:0;display:flex;flex-direction:column;gap:10px"><img src="assets/printer/grafismo/n-gradiente-crop.jpg" alt="Sobre gradiente vermelho" data-zoom="" style="display:block;width:100%;aspect-ratio:1580/793;object-fit:cover;border-radius:5px;cursor:zoom-in"><div class="bf-small" style="color:var(--fg-3)">Sobre gradiente vermelho</div></div><div style="flex:1.214 1 0;min-width:0;display:flex;flex-direction:column;gap:10px"><img src="assets/printer/grafismo/n-foto.jpg" alt="Interagindo com fotos" data-zoom="" style="display:block;width:100%;aspect-ratio:850/700;object-fit:cover;border-radius:5px;cursor:zoom-in"><div class="bf-small" style="color:var(--fg-3)">Interagindo com fotos</div></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px 56px;flex-wrap:wrap"><h3 class="bf-h3" style="margin:0;font-size:var(--text-xl)">Grafismo Barra</h3><p class="bf-body" style="margin:0;max-width:52ch;color:var(--fg-2)">Derivada da ponta do N. Acompanha textos e números e organiza composições de layout.</p></div>
+        <div style="display:flex;gap:16px">
+          <div style="flex:1.566 1 0;min-width:0;display:flex;flex-direction:column;gap:10px"><img src="assets/printer/grafismo/barra-numeros.png" alt="Barra ao lado de números" data-zoom="" style="display:block;width:100%;aspect-ratio:603/385;object-fit:cover;border-radius:5px;cursor:zoom-in"><div class="bf-small" style="color:var(--fg-3)">Ao lado de textos e números</div></div>
+          <div style="flex:.804 1 0;min-width:0;display:flex;flex-direction:column;gap:10px"><img src="assets/printer/grafismo/barra-composicao.jpg" alt="Barra em composição" data-zoom="" style="display:block;width:100%;aspect-ratio:561/698;object-fit:cover;border-radius:5px;cursor:zoom-in"><div class="bf-small" style="color:var(--fg-3)">Em composições de layout</div></div>
+          <div style="flex:1.238 1 0;min-width:0;display:flex;flex-direction:column;gap:10px"><img src="assets/printer/grafismo/barra-foto.png" alt="Barra em composição com foto" data-zoom="" style="display:block;width:100%;aspect-ratio:453/366;object-fit:cover;border-radius:5px;cursor:zoom-in"><div class="bf-small" style="color:var(--fg-3)">Em composição com foto e texto</div></div>
+        </div>
+      </div>
+      <div style="display:flex">
+        <a href="https://drive.google.com/open?id=1mvCILOibnsyo9hkYE9JtkXyTdVuhvfP3&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border:1px solid var(--border-2);border-radius:5px;color:inherit;text-decoration:none" style-hover="background:var(--bf-off-white)">
+          <span class="bf-small" style="font-size:13px">Baixar grafismos</span>
+          <span class="bf-small" style="color:var(--mn-accent,var(--bf-blue));font-size:13px">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="iv-tipografia" data-nav-title="Tipografia" data-nav-parent="identidade-visual" class="pad" style="background:var(--bf-paper);padding:96px 64px 176px;display:flex;flex-direction:column;gap:72px">
+      <div class="bf-eyebrow" style="color:var(--fg-3);margin-bottom:-52px">Identidade Visual <span style="color:var(--border-2)">/</span> Tipografia</div>
+      <h2 class="bf-h2" style="margin:0;font-size:var(--text-2xl)">Estilo Tipográfico</h2>
+      
+      <div style="display:flex;flex-direction:column;gap:56px;margin-top:16px">
+        <div style="display:flex;flex-direction:column;gap:20px;border-top:1px solid var(--border-1);padding-top:14px">
+          <div data-m="1" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px">
+            <div class="bf-small" style="color:var(--fg-3)">Albert Sans</div>
+            <div class="bf-small" style="color:var(--fg-3)">Light, Regular, Medium, SemiBold, Bold</div>
+          </div>
+          <div data-m="1" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start">
+            <div style="font-family:var(--font-sans);font-size:clamp(48px,9vw,112px);line-height:.95;letter-spacing:-.02em;min-width:0">Aa123</div>
+            <div style="font-family:var(--font-sans);font-size:clamp(14px,1.6vw,22px);line-height:1.45;overflow-wrap:anywhere;min-width:0">
+              abcdefghijklmnopqrstuvwxyz<br>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>0123456789 &amp;.,;:!?“”()—
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bf-eyebrow" style="color:var(--fg-3);margin-top:40px">Escala</div>
+      <div style="display:flex;flex-direction:column;margin-top:8px">
+        <div data-m="1" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,220px);gap:32px;padding:0 0 20px;border-bottom:1px solid var(--border-1);align-items:center">
+          <div style="font-size:14px;line-height:1.2;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mn-accent,#EC2F3C)">/ EXEMPLO DE CHAMADA</div>
+          <dl style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px"><dt class="bf-small" style="color:var(--fg-3)">Uso</dt><dd class="bf-small" style="margin:0">Mini chamada</dd><dt class="bf-small" style="color:var(--fg-3)">Fonte</dt><dd class="bf-small" style="margin:0">Albert Sans · SemiBold</dd><dt class="bf-small" style="color:var(--fg-3)">Caixa</dt><dd class="bf-small" style="margin:0">Alta, com "/" antes</dd><dt class="bf-small" style="color:var(--fg-3)">Tracking</dt><dd class="bf-small" style="margin:0">+0,08 em</dd><dt class="bf-small" style="color:var(--fg-3)">Cor</dt><dd class="bf-small" style="margin:0">Vermelho #EC2F3C</dd></dl>
+        </div>
+        <div data-m="1" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,220px);gap:32px;padding:20px 0;border-bottom:1px solid var(--border-1);align-items:center">
+          <div style="font-family:var(--font-sans);font-size:56px;line-height:1.2;letter-spacing:0;font-weight:400">Título de seção</div>
+          <dl style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px"><dt class="bf-small" style="color:var(--fg-3)">Fonte</dt><dd class="bf-small" style="margin:0">Albert Sans · Regular</dd><dt class="bf-small" style="color:var(--fg-3)">Corpo</dt><dd class="bf-small" style="margin:0">56 px</dd><dt class="bf-small" style="color:var(--fg-3)">Entrelinha</dt><dd class="bf-small" style="margin:0">120%</dd><dt class="bf-small" style="color:var(--fg-3)">Tracking</dt><dd class="bf-small" style="margin:0">0</dd><dt class="bf-small" style="color:var(--fg-3)">Medida</dt><dd class="bf-small" style="margin:0">até 18 caracteres</dd></dl>
+        </div>
+        <div data-m="1" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,220px);gap:32px;padding:20px 0;border-bottom:1px solid var(--border-1);align-items:center">
+          <div style="font-size:25px;line-height:1.5;font-weight:400">Linha de abertura para o parágrafo que apresenta a seção.</div>
+          <dl style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px"><dt class="bf-small" style="color:var(--fg-3)">Fonte</dt><dd class="bf-small" style="margin:0">Albert Sans · Regular</dd><dt class="bf-small" style="color:var(--fg-3)">Corpo</dt><dd class="bf-small" style="margin:0">25 px</dd><dt class="bf-small" style="color:var(--fg-3)">Entrelinha</dt><dd class="bf-small" style="margin:0">150%</dd><dt class="bf-small" style="color:var(--fg-3)">Medida</dt><dd class="bf-small" style="margin:0">46 caracteres</dd></dl>
+        </div>
+        <div data-m="1" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,220px);gap:32px;padding:20px 0 0;align-items:center">
+          <p class="bf-body" style="margin:0;max-width:54ch;line-height:1.42">Texto corrido. Parágrafos e textos longos usam Albert Sans Light com entrelinha de 142% do corpo do texto, alinhados à esquerda, sem justificar. Mantenha linhas de até cerca de 60 caracteres para garantir conforto de leitura.</p>
+          <dl style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px"><dt class="bf-small" style="color:var(--fg-3)">Fonte</dt><dd class="bf-small" style="margin:0">Albert Sans · Light</dd><dt class="bf-small" style="color:var(--fg-3)">Corpo</dt><dd class="bf-small" style="margin:0">16 px</dd><dt class="bf-small" style="color:var(--fg-3)">Entrelinha</dt><dd class="bf-small" style="margin:0">142%</dd><dt class="bf-small" style="color:var(--fg-3)">Medida</dt><dd class="bf-small" style="margin:0">54 caracteres</dd></dl>
+        </div>
+      </div>
+      <div class="bf-eyebrow" style="color:var(--fg-3);margin-top:64px">Títulos · do's e don'ts</div>
+      <p class="bf-body" style="margin:0;max-width:56ch">Evite alterar a entrelinha dos textos e mudar o tracking da fonte. Essa proporção é essencial para a manutenção de uma identidade coerente.</p>
+      <div class="g4" style="gap: 32px; margin-top: 0px">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div class="bf-small" style="display:flex;gap:8px;align-items:center;color:var(--mn-accent,var(--bf-blue));text-transform:uppercase;letter-spacing:var(--tracking-wide);font-size:12px"><span style="width:14px;height:2px;background:currentColor;flex:none"></span>Correto</div>
+          <div style="font-family:var(--font-sans);font-size:26px;line-height:1.2;letter-spacing:0">Título de seção do manual</div>
+        </div>
+        
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div class="bf-small" style="display:flex;gap:8px;align-items:center;color:var(--fg-3);text-transform:uppercase;letter-spacing:var(--tracking-wide);font-size:12px"><span style="width:14px;height:2px;background:currentColor;flex:none"></span>Errado · entrelinha larga</div>
+          <div style="font-family:var(--font-sans);font-size:26px;line-height:1.9;letter-spacing:-.015em;color:var(--fg-3)">Título de seção do manual</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div class="bf-small" style="display:flex;gap:8px;align-items:center;color:var(--fg-3);text-transform:uppercase;letter-spacing:var(--tracking-wide);font-size:12px"><span style="width:14px;height:2px;background:currentColor;flex:none"></span>Errado · tracking solto</div>
+          <div style="font-family:var(--font-sans);font-size:26px;line-height:1.2;letter-spacing:.18em;color:var(--fg-3)">Título de seção do manual</div>
+        </div>
+      </div>
+      <div style="display:flex">
+        <a href="https://drive.google.com/open?id=12ipu7ist9q9gssRSTLyWbpfJC2S9D3Z1&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border:1px solid var(--border-2);border-radius:5px;color:inherit;text-decoration:none" style-hover="background:var(--bf-off-white)">
+          <span class="bf-small" style="font-size:13px">Baixar fontes</span>
+          <span class="bf-small" style="color:var(--mn-accent,var(--bf-blue));font-size:13px">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="iv-fotografia" data-nav-title="Estilo de Imagem" data-nav-parent="identidade-visual" class="pad" style="background:var(--bf-paper);padding:96px 64px 176px;display:flex;flex-direction:column;gap:72px">
+      <div class="bf-eyebrow" style="color:var(--fg-3);margin-bottom:-52px">Identidade Visual <span style="color:var(--border-2)">/</span> Estilo de Imagem</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;row-gap:15px;column-gap:56px;flex-wrap:wrap">
+        <h2 class="bf-h2" style="margin:0;font-size:var(--text-2xl)">Estilo de Imagem</h2>
+        <p class="bf-lede" style="font-family:var(--font-sans);margin:0;max-width:46ch">A marca trabalha com dois tipos de imagem: fotografia de pessoas em contexto corporativo e objetos 3D abstratos.</p>
+      </div>
+      <div data-img-tipo="fotografia" style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:56px;flex-wrap:wrap;border-top:1px solid var(--border-1);padding-top:28px">
+          <h3 class="bf-h3" style="margin:0;font-size:var(--text-xl)">Fotografia</h3>
+          <p class="bf-body" style="margin:0;max-width:52ch">Luz natural de fim de tarde com sombras marcadas, arquitetura corporativa contemporânea, pessoas em cenas espontâneas. O figurino e o cenário trazem o bordô, o vermelho e os cinzas da paleta. Movimento e desfoque aparecem para dar ritmo.</p>
+        </div>
+        <div class="g3" style="gap:12px">
+          <img src="assets/printer/foto/foto-01.jpg" alt="Referência 1" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/foto/foto-02.jpg" alt="Referência 2" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/foto/foto-03.jpg" alt="Referência 3" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/foto/foto-04.jpg" alt="Referência 4" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/foto/foto-05.png" alt="Referência 5" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/foto/foto-06.jpg" alt="Referência 6" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/foto/foto-07.jpg" alt="Referência 7" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/foto/foto-08.jpg" alt="Referência 8" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/foto/foto-09.jpg" alt="Referência 9" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/foto/foto-10.jpg" alt="Referência 10" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/foto/foto-11.jpg" alt="Referência 11" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/foto/foto-12.jpg" alt="Referência 12" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/foto/foto-13.jpg" alt="Referência 13" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/foto/foto-14.jpg" alt="Referência 14" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/foto/foto-15.jpg" alt="Referência 15" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/foto/foto-16.jpg" alt="Referência 16" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/foto/foto-17.jpg" alt="Referência 17" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/foto/foto-18.jpg" alt="Referência 18" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/foto/foto-19.jpg" alt="Referência 19" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/foto/foto-20.jpg" alt="Referência 20" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/foto/foto-21.jpg" alt="Referência 21" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;cursor:zoom-in">
+        </div>
+        <div style="background:#FFFFFF;border:1px solid var(--border-1);border-radius:5px;padding:24px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px">
+            <div class="bf-eyebrow">Prompt ideal</div>
+            <span class="bf-small" style="color:var(--fg-3);font-size:11px">clique no texto para copiar</span>
+          </div>
+          <p class="bf-mono" data-copy="" style="margin:0;font-size:12px;line-height:1.7;cursor:copy" title="Clique para copiar">Fotografia editorial corporativa de [PESSOAS: quantidade, perfil, idade] [AÇÃO: o que estão fazendo] em [LOCAL: escritório, sala de reunião, estúdio de gravação, calçada urbana…], [ENQUADRAMENTO: plano aberto, médio ou retrato]. Cena espontânea, ninguém olhando para a câmera. Luz natural dourada de fim de tarde entrando lateralmente, com sombras marcadas e recortes de luz nas paredes e no chão. Figurino em bordô, vermelho, cinza claro e preto, com tecidos de textura sutil. Arquitetura contemporânea com vidro, concreto e painéis ripados, e um detalhe vermelho no cenário (parede, objeto ou caderno). Paleta quente e levemente dessaturada, profundidade de campo rasa, lente 35–50 mm, aparência de câmera full frame. Proporção [3:2 / 4:5 / 16:9].</p>
+        </div>
+      </div>
+      <div data-img-tipo="3d" style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:56px;flex-wrap:wrap;border-top:1px solid var(--border-1);padding-top:28px">
+          <h3 class="bf-h3" style="margin:0;font-size:var(--text-xl)">Imagens 3D</h3>
+          <p class="bf-body" style="margin:0;max-width:52ch">Formas contínuas, como um tubo macio que se enrola em espirais e ondas. Material branco fosco, fundo claro e neutro, sombras suaves. Sem cor, sem textura e sem contexto: a forma é o único elemento.</p>
+        </div>
+        <div class="g4" style="gap:12px">
+          <img src="assets/printer/3d/3d-01.jpg" alt="Referência 3D 1" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/3d/3d-03.jpg" alt="Referência 3D 2" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/3d/3d-04.jpg" alt="Referência 3D 3" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:5px;cursor:zoom-in">
+          <img src="assets/printer/3d/3d-05.jpg" alt="Referência 3D 4" loading="lazy" data-zoom="" style="display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:5px;cursor:zoom-in">
+        </div>
+        <div style="background:#FFFFFF;border:1px solid var(--border-1);border-radius:5px;padding:24px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px">
+            <div class="bf-eyebrow">Prompt ideal</div>
+            <span class="bf-small" style="color:var(--fg-3);font-size:11px">clique no texto para copiar</span>
+          </div>
+          <p class="bf-mono" data-copy="" style="margin:0;font-size:12px;line-height:1.7;cursor:copy" title="Clique para copiar">Render 3D minimalista de um único tubo contínuo e espesso formando [espiral / onda / novelo], material branco fosco tipo borracha ou cerâmica sem brilho, extremidades arredondadas, fundo branco quente liso, iluminação de estúdio difusa vinda de cima, sombra suave de contato, composição centralizada com bastante respiro, sem cor, sem textura, sem texto, alta resolução.</p>
+        </div>
+      </div>
+      <div style="display:flex">
+        <a href="https://drive.google.com/open?id=1tfsWJStdIcu3EXu9BXDmTetNhZNTgU_G&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border:1px solid var(--border-2);border-radius:5px;color:inherit;text-decoration:none" style-hover="background:var(--bf-off-white)">
+          <span class="bf-small" style="font-size:13px">Baixar banco de imagens</span>
+          <span class="bf-small" style="color:var(--mn-accent,var(--bf-blue));font-size:13px">↓</span>
+        </a>
+      </div>
+    </section>
+    <!-- ============================================================
+         IV › ICONOGRAFIA
+    ============================================================= -->
+    <section id="iv-iconografia" data-nav-title="Iconografia" data-nav-parent="identidade-visual" class="pad" style="background:var(--bf-paper);padding:96px 64px 176px;display:flex;flex-direction:column;gap:72px">
+      <div class="bf-eyebrow" style="color:var(--fg-3);margin-bottom:-52px">Identidade Visual <span style="color:var(--border-2)">/</span> Iconografia</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;row-gap:15px;column-gap:56px;flex-wrap:wrap">
+        <h2 class="bf-h2" style="margin:0;font-size:var(--text-2xl)">Iconografia</h2>
+        
+      </div>
+      <div data-m="2" style="background:#F5F5F5;border-radius:5px;padding:56px 40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 24px"><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div style="position:relative;width:120px;height:120px"><div style="position:absolute;left:72px;top:20px;width:34px;height:34px;background:#EC2F3C;border-radius:50%;"></div><div style="position:absolute;left:30px;top:74px;width:14px;height:24px;background:#3C1824;border-radius:4px;"></div><div style="position:absolute;left:16px;top:28px;width:82px;height:62px;background:rgba(236,47,60,.24);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border-radius:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);clip-path:polygon(0 32%,100% 0,100% 100%,0 68%)"></div><svg viewBox="0 0 120 120" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 52v16"></path></svg></div><div class="bf-small" style="color:var(--fg-3)">Comunicação</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div style="position:relative;width:120px;height:120px"><div style="position:absolute;left:46px;top:50px;width:24px;height:24px;background:#EC2F3C;border-radius:50%;"></div><div style="position:absolute;left:20px;top:24px;width:76px;height:76px;background:rgba(236,47,60,.24);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);"></div><svg viewBox="0 0 120 120" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="58" cy="62" r="20"></circle></svg><svg viewBox="0 0 120 120" style="position:absolute;inset:0;width:100%;height:100%" fill="none" stroke="#3C1824" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M60 60L98 22"></path><path d="M84 20h16v16"></path></svg></div><div class="bf-small" style="color:var(--fg-3)">Estratégia</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div style="position:relative;width:120px;height:120px"><div style="position:absolute;left:66px;top:20px;width:30px;height:30px;background:#EC2F3C;border-radius:50%;"></div><div style="position:absolute;left:56px;top:56px;width:52px;height:44px;background:#EC2F3C;border-radius:26px 26px 8px 8px;"></div><div style="position:absolute;left:28px;top:30px;width:34px;height:34px;background:rgba(236,47,60,.24);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);"></div><div style="position:absolute;left:16px;top:68px;width:58px;height:38px;background:rgba(236,47,60,.24);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border-radius:29px 29px 8px 8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);"></div></div><div class="bf-small" style="color:var(--fg-3)">Público</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div style="position:relative;width:120px;height:120px"><div style="position:absolute;left:72px;top:16px;width:18px;height:64px;background:#3C1824;border-radius:6px;"></div><div style="position:absolute;left:18px;top:32px;width:78px;height:70px;background:rgba(236,47,60,.24);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);"></div><svg viewBox="0 0 120 120" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M34 86V70M50 86V60M66 86V52"></path></svg></div><div class="bf-small" style="color:var(--fg-3)">Marketing</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div style="position:relative;width:120px;height:120px"><div style="position:absolute;left:52px;top:20px;width:56px;height:42px;background:#EC2F3C;border-radius:8px;"></div><div style="position:absolute;left:14px;top:34px;width:82px;height:56px;background:rgba(236,47,60,.24);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);"></div><div style="position:absolute;left:46px;top:92px;width:18px;height:10px;background:rgba(236,47,60,.24);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border-radius:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);"></div><svg viewBox="0 0 120 120" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M48 52l16 10-16 10z" fill="#fff"></path></svg></div><div class="bf-small" style="color:var(--fg-3)">Digital</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div style="position:relative;width:120px;height:120px"><div style="position:absolute;left:54px;top:22px;width:54px;height:42px;background:#EC2F3C;border-radius:14px;"></div><div style="position:absolute;left:14px;top:44px;width:68px;height:48px;background:rgba(236,47,60,.24);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);"></div><svg viewBox="0 0 120 120" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="34" cy="68" r="1.5" fill="#fff"></circle><circle cx="48" cy="68" r="1.5" fill="#fff"></circle><circle cx="62" cy="68" r="1.5" fill="#fff"></circle></svg></div><div class="bf-small" style="color:var(--fg-3)">Conversa</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div style="position:relative;width:120px;height:120px"><div style="position:absolute;left:36px;top:18px;width:48px;height:58px;background:#3C1824;border-radius:6px;"></div><div style="position:absolute;left:16px;top:50px;width:88px;height:54px;background:rgba(236,47,60,.24);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border-radius:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);"></div><svg viewBox="0 0 120 120" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M46 32h28M46 42h28M46 52h16"></path><path d="M22 58l38 24 38-24"></path></svg></div><div class="bf-small" style="color:var(--fg-3)">Newsletter</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div style="position:relative;width:120px;height:120px"><div style="position:absolute;left:64px;top:16px;width:40px;height:40px;background:#EC2F3C;border-radius:50%;"></div><div style="position:absolute;left:26px;top:24px;width:62px;height:62px;background:rgba(236,47,60,.24);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);"></div><div style="position:absolute;left:44px;top:86px;width:26px;height:14px;background:rgba(236,47,60,.24);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);"></div><svg viewBox="0 0 120 120" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M48 66l9-12 9 12"></path><path d="M57 54v-6"></path></svg></div><div class="bf-small" style="color:var(--fg-3)">Ideia</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div style="position:relative;width:120px;height:120px"><div style="position:absolute;left:56px;top:26px;width:50px;height:50px;background:#3C1824;border-radius:12px;"></div><div style="position:absolute;left:14px;top:40px;width:72px;height:58px;background:rgba(236,47,60,.24);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);"></div><svg viewBox="0 0 120 120" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M42 56l18 13-18 13z" fill="#fff"></path></svg></div><div class="bf-small" style="color:var(--fg-3)">Vídeo</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div style="position:relative;width:120px;height:120px"><div style="position:absolute;left:70px;top:64px;width:38px;height:38px;background:#EC2F3C;border-radius:50%;"></div><div style="position:absolute;left:18px;top:30px;width:78px;height:70px;background:rgba(236,47,60,.24);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);"></div><div style="position:absolute;left:38px;top:20px;width:7px;height:20px;background:#3C1824;border-radius:4px;"></div><div style="position:absolute;left:70px;top:20px;width:7px;height:20px;background:#3C1824;border-radius:4px;"></div><svg viewBox="0 0 120 120" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 50h78"></path><path d="M80 82l6 6 12-12"></path></svg></div><div class="bf-small" style="color:var(--fg-3)">Planejamento</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div style="position:relative;width:120px;height:120px"><div style="position:absolute;left:54px;top:18px;width:48px;height:48px;background:#EC2F3C;border-radius:50%;"></div><div style="position:absolute;left:18px;top:32px;width:72px;height:72px;background:rgba(236,47,60,.24);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);"></div><svg viewBox="0 0 120 120" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="54" cy="68" rx="14" ry="34"></ellipse><path d="M20 68h68"></path></svg></div><div class="bf-small" style="color:var(--fg-3)">Alcance</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div style="position:relative;width:120px;height:120px"><div style="position:absolute;left:62px;top:20px;width:42px;height:42px;background:#3C1824;border-radius:0 42px 0 0;"></div><div style="position:absolute;left:18px;top:30px;width:74px;height:74px;background:rgba(236,47,60,.24);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);"></div><div style="position:absolute;left:55px;top:30px;width:37px;height:37px;background:#EC2F3C;border-radius:0 37px 0 0"></div></div><div class="bf-small" style="color:var(--fg-3)">Dados</div></div></div>
+      <div class="g3">
+        <div style="display:flex;flex-direction:column;gap:10px"><div class="bf-eyebrow">Construção</div><p class="bf-body" style="margin:0;max-width:42ch">Duas camadas: uma forma sólida em vermelho ou bordô ao fundo e uma forma translúcida em vermelho, com desfoque, na frente. Detalhes em branco. Cantos arredondados e base de 120 × 120 px.</p></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><div class="bf-eyebrow">Uso</div><p class="bf-body" style="margin:0;max-width:42ch">Sobre fundos claros, para sinalizar temas de comunicação, estratégia, público, marketing e digital.</p></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><div class="bf-eyebrow">O que evitar</div><p class="bf-body" style="margin:0;max-width:42ch">Misturar com ícones de traço ou de outros estilos, usar cores fora da paleta e acumular detalhes.</p></div>
+      </div>
+      <div style="display:flex">
+        <a href="https://drive.google.com/open?id=1_0KIqypmh6RaHsvj2zAQXWgOcARqLpud&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border:1px solid var(--border-2);border-radius:5px;color:inherit;text-decoration:none" style-hover="background:var(--bf-off-white)">
+          <span class="bf-small" style="font-size:13px">Baixar ícones</span>
+          <span class="bf-small" style="color:var(--mn-accent,var(--bf-blue));font-size:13px">↓</span>
+        </a>
+      </div>
+    </section>
+    <!-- ===================== FIM: IV › ICONOGRAFIA ===================== -->
+
+    <!-- ============================================================
+         IV › APLICAÇÕES — mockups da marca.
+         Cada slot aceita upload de imagem.
+    ============================================================= -->
+    <section id="iv-mockups" data-nav-title="Aplicações" data-nav-parent="identidade-visual" class="pad" style="background:var(--bf-paper);padding:96px 0 0;display:flex;flex-direction:column;gap:72px">
+      <div class="pad" style="max-width:1560px;width:100%;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;gap:20px"><div class="bf-eyebrow" style="color:var(--fg-3)">Identidade Visual <span style="color:var(--border-2)">/</span> Aplicações</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;row-gap:15px;column-gap:56px;flex-wrap:wrap"><h2 class="bf-h2" style="margin:0;font-size:var(--text-2xl)">Aplicações</h2><p class="bf-lede" style="font-family:var(--font-sans);margin:0;max-width:46ch">A marca aplicada nos suportes em que ela realmente vive.</p></div></div>
+      <div style="display:flex;flex-direction:column;gap:0"><img src="assets/printer/aplicacoes/outdoor.jpg" alt="Outdoor" loading="lazy" style="display:block;width:100%;height:auto"><img src="assets/printer/aplicacoes/stories.jpg" alt="Stories" loading="lazy" style="display:block;width:100%;height:auto"><img src="assets/printer/aplicacoes/feed.jpg" alt="Posts para redes sociais" loading="lazy" style="display:block;width:100%;height:auto"><img src="assets/printer/aplicacoes/apresentacao.jpg" alt="Apresentação" loading="lazy" style="display:block;width:100%;height:auto"><img src="assets/printer/aplicacoes/assinatura-email.jpg" alt="Assinatura de e-mail" loading="lazy" style="display:block;width:100%;height:auto"><img src="assets/printer/aplicacoes/garrafa.jpg" alt="Garrafa 30 anos" loading="lazy" style="display:block;width:100%;height:auto"></div>
+      <div class="pad" style="display:flex;max-width:1560px;width:100%;margin:0 auto;box-sizing:border-box;padding-bottom:176px"><a href="https://drive.google.com/open?id=1eymFbm2fmjLU-0Ns7t5AYE1whPvPz7JM&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border:1px solid var(--border-2);border-radius:5px;color:inherit;text-decoration:none" style-hover="background:var(--bf-off-white)"><span class="bf-small" style="font-size:13px">Baixar mockups</span><span class="bf-small" style="color:var(--mn-accent,var(--bf-blue));font-size:13px">↓</span></a></div>
+    </section>
+    <!-- ===================== FIM: IV › APLICAÇÕES ===================== -->
+
+    <!-- ===================== FIM: IDENTIDADE VISUAL ===================== -->
+
+    <!-- ============================================================
+         DOWNLOADS — pacotes de assets.
+         Troque o href de cada botão pelo arquivo real (ou pelo
+         link do Drive do cliente) e apague os que não se aplicam.
+    ============================================================= -->
+    <section id="downloads" data-nav-title="Downloads" class="pad" style="background:var(--bf-paper);padding:96px 64px 176px;display:flex;flex-direction:column;gap:72px">
+      <div class="bf-eyebrow" style="color:var(--fg-3);margin-bottom:-52px">Downloads</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;row-gap:15px;column-gap:56px;flex-wrap:wrap">
+        <h2 class="bf-h2" style="margin:0;font-size:var(--text-2xl)">Baixar os arquivos</h2>
+        <p class="bf-lede" style="font-family:var(--font-sans);margin:0;max-width:46ch">Sempre use os originais. Nunca recorte o logo de uma apresentação ou de uma foto de tela.</p>
+      </div>
+      <div class="g3" style="gap:12px">
+        <a href="https://drive.google.com/open?id=1gUwboqKHKYft3vYuWh88SGmSlS7X4AhC&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:10px;padding:28px;background:transparent;border:1px solid var(--border-2);border-radius:5px;color:var(--fg-1);transition:border-color 200ms cubic-bezier(.2,.8,.2,1)" style-hover="border-color:var(--mn-accent)">
+          <span class="bf-h4" style="font-size:var(--text-md)">Logos</span>
+          <span class="bf-small" style="color:var(--fg-3)">Institucional e 30 anos · CMYK, RGB e Pantone · PDF, .AI e .PNG</span>
+          <span class="bf-small" style="margin-top:16px;color:var(--mn-accent,var(--bf-blue))">Baixar ↓</span>
+        </a>
+        <a href="https://drive.google.com/open?id=12ipu7ist9q9gssRSTLyWbpfJC2S9D3Z1&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:10px;padding:28px;background:transparent;border:1px solid var(--border-2);border-radius:5px;color:var(--fg-1);transition:border-color 200ms cubic-bezier(.2,.8,.2,1)" style-hover="border-color:var(--mn-accent)">
+          <span class="bf-h4" style="font-size:var(--text-md)">Fontes</span>
+          <span class="bf-small" style="color:var(--fg-3)">Onde baixar</span>
+          <span class="bf-small" style="margin-top:16px;color:var(--mn-accent,var(--bf-blue))">Baixar ↓</span>
+        </a>
+        <a href="https://drive.google.com/open?id=1_0KIqypmh6RaHsvj2zAQXWgOcARqLpud&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:10px;padding:28px;background:transparent;border:1px solid var(--border-2);border-radius:5px;color:var(--fg-1);transition:border-color 200ms cubic-bezier(.2,.8,.2,1)" style-hover="border-color:var(--mn-accent)">
+          <span class="bf-h4" style="font-size:var(--text-md)">Ícones</span>
+          <span class="bf-small" style="color:var(--fg-3)">SVG e PNG</span>
+          <span class="bf-small" style="margin-top:16px;color:var(--mn-accent,var(--bf-blue))">Baixar ↓</span>
+        </a>
+        <a href="https://drive.google.com/open?id=1mvCILOibnsyo9hkYE9JtkXyTdVuhvfP3&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:10px;padding:28px;background:transparent;border:1px solid var(--border-2);border-radius:5px;color:var(--fg-1);transition:border-color 200ms cubic-bezier(.2,.8,.2,1)" style-hover="border-color:var(--mn-accent)">
+          <span class="bf-h4" style="font-size:var(--text-md)">Grafismos</span>
+          <span class="bf-small" style="color:var(--fg-3)">CMYK, RGB e Pantone · PDF, .AI e .PNG</span>
+          <span class="bf-small" style="margin-top:16px;color:var(--mn-accent,var(--bf-blue))">Baixar ↓</span>
+        </a>
+        <a href="https://drive.google.com/open?id=1eymFbm2fmjLU-0Ns7t5AYE1whPvPz7JM&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:10px;padding:28px;background:transparent;border:1px solid var(--border-2);border-radius:5px;color:var(--fg-1);transition:border-color 200ms cubic-bezier(.2,.8,.2,1)" style-hover="border-color:var(--mn-accent)">
+          <span class="bf-h4" style="font-size:var(--text-md)">Mockups</span>
+          <span class="bf-small" style="color:var(--fg-3)">Aplicações em alta resolução</span>
+          <span class="bf-small" style="margin-top:16px;color:var(--mn-accent,var(--bf-blue))">Baixar ↓</span>
+        </a>
+        <a href="https://drive.google.com/open?id=192uMzxJ_3-Uq-ZXWw5xpWdh-JsvpgOyV&amp;usp=drive_fs" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:10px;padding:28px;background:transparent;border:1px solid var(--border-2);border-radius:5px;color:var(--fg-1);transition:border-color 200ms cubic-bezier(.2,.8,.2,1)" style-hover="border-color:var(--mn-accent)">
+          <span class="bf-h4" style="font-size:var(--text-md)">Templates</span>
+          <span class="bf-small" style="color:var(--fg-3)">PowerPoint, Word, assinatura de e-mail e fundo de tela</span>
+          <span class="bf-small" style="margin-top:16px;color:var(--mn-accent,var(--bf-blue))">Baixar ↓</span>
+        </a>
+        
+      </div>
+      
+    </section><section id="encerramento" class="pad" style="position:relative;overflow:hidden;background:var(--bg-ink);color:#fff;padding:176px 64px;display:flex;flex-direction:column;gap:56px;min-height:70vh;justify-content:space-between">
+      <div style="position: relative; display: flex; flex-direction: column; gap: 50px; max-width: 90ch">
+        <h2 style="margin:0"><img src="assets/printer/inst-comu-neg.png" alt="Grupo Printer" style="display:block;width:min(360px,100%);height:auto"></h2>
+        <p class="bf-lede" style="font-family: var(--font-sans); margin: 0; color: rgba(255,255,255,.7); max-width: none; padding-top: 200px; padding-right: 80px">Este manual é um documento vivo. Aplicações não previstas aqui devem ser validadas antes da veiculação.</p>
+      </div>
+      <div style="position:relative;display:flex;gap:56px;flex-wrap:wrap;padding-top:24px;max-width:min(760px,100%)">
+        <div style="display:flex;flex-direction:column;gap:6px"><div class="bf-eyebrow" style="color:rgba(255,255,255,.4);font-size:11px">Versão</div><div class="bf-small" style="color:#fff">V1 - 2026</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div class="bf-eyebrow" style="color:rgba(255,255,255,.4);font-size:11px">Contato</div><a href="mailto:oi@blueflag.company" class="bf-small" style="color:#fff;text-decoration:none" style-hover="opacity:.7">oi@blueflag.company</a></div>
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start"><div class="bf-eyebrow" style="color:rgba(255,255,255,.4);font-size:11px">Por</div><a href="https://blueflag.company/" target="_blank" rel="noopener" style="display:inline-flex"><img src="assets/bf-wordmark.png" alt="BLUEFLAG" style="display:block;width:96px;height:auto;filter:brightness(0) invert(1)"></a></div>
+      </div>
+    </section>
+    <!-- ===================== FIM: DOWNLOADS ===================== -->
+
+    <!-- ============================================================
+         ENCERRAMENTO — espelha a contracapa dos manuais em PDF.
+    ============================================================= -->
+    
+    <!-- ===================== FIM: ENCERRAMENTO ===================== -->
+
+  </main>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900},&quot;corInstitucional&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#EC2F3C&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#EC2F3C&quot;,&quot;#3C1824&quot;,&quot;#333333&quot;],&quot;section&quot;:&quot;Marca do cliente&quot;},&quot;mostrarGuia&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Template&quot;}}">
+class Component extends DCLogic {
+  state = { nav: [], active: null, navOpen: false, open: {} };
+
+  visibleNav() {
+    return this.state.nav.filter(n => !n.parent || this.state.open[n.parent] !== false);
+  }
+
+  componentDidMount() { this.applyTheme(); this.buildNav(); this.bindCopy(); this.bindLightbox(); this.bindExternal(); }
+
+  bindExternal() {
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href^="https://drive.google.com"], a[href^="https://blueflag.company"]');
+      if (!a) return;
+      e.preventDefault();
+      const w = window.open(a.href, '_blank', 'noopener');
+      if (!w) { try { window.top.location.href = a.href; } catch (err) { location.href = a.href; } }
+    }, true);
+  }
+
+  bindLightbox() {
+    if (this._lbBound) return;
+    this._lbBound = true;
+
+    const overlay = document.createElement('div');
+    overlay.id = 'bf-lightbox';
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:99998;display:none;align-items:center;justify-content:center;background:rgba(8,8,10,.92);padding:56px;cursor:zoom-out;opacity:0;transition:opacity .18s';
+    overlay.innerHTML = '<img alt="" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:5px;box-shadow:0 24px 80px rgba(0,0,0,.5)">' +
+      '<button type="button" aria-label="Fechar" style="position:absolute;top:24px;right:28px;width:40px;height:40px;border:1px solid rgba(255,255,255,.25);border-radius:5px;background:transparent;color:#fff;font-size:18px;line-height:1;cursor:pointer">×</button>';
+    document.body.appendChild(overlay);
+    const shot = overlay.querySelector('img');
+    shot.style.cursor = 'default';
+    shot.addEventListener('click', (e) => e.stopPropagation());
+    const bar = document.createElement('div');
+    bar.style.cssText = 'position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:8px';
+    bar.innerHTML = '<button type="button" data-lb="copy" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid rgba(255,255,255,.25);border-radius:5px;background:rgba(0,0,0,.35);color:#fff;font:400 13px/1 var(--font-sans,sans-serif);cursor:pointer;text-decoration:none">Copiar imagem</button><a data-lb="dl" download="" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid rgba(255,255,255,.25);border-radius:5px;background:rgba(0,0,0,.35);color:#fff;font:400 13px/1 var(--font-sans,sans-serif);cursor:pointer;text-decoration:none">Baixar ↓</a>';
+    bar.addEventListener('click', (e) => e.stopPropagation());
+    overlay.appendChild(bar);
+    bar.style.display = 'none';
+    const dl = bar.querySelector('[data-lb="dl"]');
+    bar.querySelector('[data-lb="copy"]').addEventListener('click', async () => {
+      const fallback = () => {
+        try {
+          const sel = window.getSelection(); const rg = document.createRange();
+          shot.contentEditable = 'false'; rg.selectNode(shot); sel.removeAllRanges(); sel.addRange(rg);
+          const ok = document.execCommand('copy'); sel.removeAllRanges(); return ok;
+        } catch (e) { return false; }
+      };
+      try {
+        if (!navigator.clipboard || !window.ClipboardItem) throw 0;
+        const c = document.createElement('canvas'); c.width = shot.naturalWidth; c.height = shot.naturalHeight;
+        c.getContext('2d').drawImage(shot, 0, 0);
+        const blobP = new Promise(r => c.toBlob(r, 'image/png'));
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobP })]);
+        this._toast && this._toast('Imagem copiada', true);
+      } catch (err) {
+        if (fallback()) this._toast && this._toast('Imagem copiada', true);
+        else this._toast && this._toast('Não foi possível copiar. Use Baixar.', true);
+      }
+    });
+
+    const close = () => { overlay.style.opacity = '0'; setTimeout(() => { overlay.style.display = 'none'; shot.src = ''; }, 180); };
+    const open = (src) => {
+      shot.src = src;
+      dl.href = src; dl.setAttribute('download', src.split('/').pop());
+      overlay.style.display = 'flex';
+      requestAnimationFrame(() => { overlay.style.opacity = '1'; });
+    };
+    overlay.addEventListener('click', close);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay.style.display === 'flex') close(); });
+
+    const srcOf = (slot) => {
+      const r = slot.shadowRoot;
+      const im = r && r.querySelector('.frame img');
+      const s = im && im.getAttribute('src');
+      return s && s.length > 8 ? s : null;
+    };
+
+    document.addEventListener('click', (e) => {
+      const zimg = e.target.closest && e.target.closest('img[data-zoom]');
+      if (zimg) { open(zimg.getAttribute('src')); return; }
+      const slot = e.target.closest && e.target.closest('image-slot');
+      if (!slot || slot.hasAttribute('data-reframing')) return;
+      const src = srcOf(slot);
+      if (!src) return;
+      clearTimeout(this._lbT);
+      this._lbT = setTimeout(() => open(src), 240);
+    });
+    document.addEventListener('dblclick', () => { clearTimeout(this._lbT); }, true);
+  }
+
+  bindCopy() {
+    if (this._copyBound) return;
+    this._copyBound = true;
+    const legacy = (txt) => {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, txt.length);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(ta);
+      return ok;
+    };
+    const toast = this._toast = (txt, plain) => {
+      let t = document.getElementById('bf-copy-toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'bf-copy-toast';
+        t.style.cssText = 'position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#0b0b0c;color:#fff;padding:10px 16px;border-radius:5px;font:400 12px/1 var(--font-sans,sans-serif);letter-spacing:.04em;z-index:99999;pointer-events:none;opacity:0;transition:opacity .18s';
+        document.body.appendChild(t);
+      }
+      t.textContent = plain ? txt : txt + ' copiado';
+      requestAnimationFrame(() => { t.style.opacity = '1'; });
+      clearTimeout(t._t);
+      t._t = setTimeout(() => { t.style.opacity = '0'; }, 1100);
+    };
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest && e.target.closest('[data-copy]');
+      if (!el) return;
+      const txt = (el.textContent || '').trim();
+      if (!txt) return;
+      legacy(txt);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try { navigator.clipboard.writeText(txt).catch(() => {}); } catch (err) {}
+      }
+      toast(txt);
+    }, true);
+  }
+  componentDidUpdate() { this.applyTheme(); this.applyGuia(); }
+
+  applyTheme() {
+    const r = document.documentElement.style;
+    r.setProperty('--mn-accent', this.props.corInstitucional || '#EC2F3C');
+  }
+
+  applyGuia() {
+    const g = this._main && this._main.querySelector('[data-guia]');
+    if (g) g.style.display = (this.props.mostrarGuia ?? true) ? '' : 'none';
+  }
+
+  buildNav() {
+    const main = this._main;
+    if (!main) return;
+    const secs = Array.from(main.querySelectorAll('[data-nav-title]'));
+    this.setState({
+      nav: secs.map(s => ({ id: s.id, title: s.getAttribute('data-nav-title'), parent: s.getAttribute('data-nav-parent') })),
+      active: secs.length ? secs[0].id : null
+    });
+    if (this._obs) this._obs.disconnect();
+    this._obs = new IntersectionObserver(entries => {
+      const vis = entries.filter(e => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (vis.length) this.setState({ active: vis[0].target.id });
+    }, { rootMargin: '-8% 0px -75% 0px', threshold: 0 });
+    secs.forEach(s => this._obs.observe(s));
+    this.applyGuia();
+  }
+
+  componentWillUnmount() { if (this._obs) this._obs.disconnect(); }
+
+  jump(id) {
+    return e => {
+      e.preventDefault();
+      const el = document.getElementById(id);
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' });
+      this.setState({ navOpen: false, active: id });
+    };
+  }
+
+  renderVals() {
+    const active = this.state.active;
+    return {
+      navOpen: this.state.navOpen ? 'true' : 'false',
+      aberto: false,
+      mainRef: el => { if (el && el !== this._main) { this._main = el; setTimeout(() => this.buildNav(), 0); } },
+      toggleNav: () => this.setState(s => ({ navOpen: !s.navOpen })),
+
+      nav: this.visibleNav().map(n => {
+        const on = n.id === active;
+        const isParent = !n.parent && this.state.nav.some(o => o.parent === n.id);
+        const open = this.state.open[n.id] !== false;
+        return {
+          title: n.title,
+          href: '#' + n.id,
+          go: this.jump(n.id),
+          toggle: isParent ? (e => { e.preventDefault(); this.setState(s => ({ open: Object.assign({}, s.open, { [n.id]: s.open[n.id] === false }) })); }) : (e => e.preventDefault()),
+          rowStyle: {
+            display: 'flex',
+            alignItems: 'center',
+            borderLeft: '2px solid ' + (on ? 'var(--mn-accent, #1461ED)' : 'transparent'),
+            background: on ? 'var(--bf-blue-050)' : 'transparent'
+          },
+          style: {
+            flex: 1,
+            minWidth: 0,
+            display: 'block',
+            padding: n.parent ? '5px 6px 5px 26px' : '8px 6px 8px 12px',
+            fontFamily: 'var(--font-sans)',
+            fontWeight: 300,
+            fontSize: n.parent ? '12.5px' : '13px',
+            letterSpacing: n.parent ? '0.03em' : '0.05em',
+            lineHeight: 1.4,
+            textDecoration: 'none',
+            color: on ? 'var(--mn-accent, #1461ED)' : (n.parent ? 'var(--fg-3)' : 'var(--fg-1)')
+          },
+          caretStyle: {
+            display: isParent ? 'flex' : 'none',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flex: 'none',
+            width: '28px',
+            height: '28px',
+            marginRight: '4px',
+            padding: 0,
+            background: 'transparent',
+            border: 'none',
+            cursor: 'pointer'
+          },
+          caretGlyph: {
+            display: 'block',
+            width: '6px',
+            height: '6px',
+            borderRight: '1px solid var(--fg-3)',
+            borderBottom: '1px solid var(--fg-3)',
+            transform: open ? 'rotate(-135deg) translate(-1px,-1px)' : 'rotate(45deg) translate(-1px,-1px)',
+            transition: 'transform 200ms cubic-bezier(.2,.8,.2,1)'
+          }
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>
